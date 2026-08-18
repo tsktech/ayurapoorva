@@ -1,0 +1,51 @@
+---
+/**
+ * WhatsAppCTA — the primary call to action.
+ *
+ * There is no backend (see CLAUDE.md). This builds a wa.me deep link with the
+ * message pre-filled and opens WhatsApp. Nothing is submitted, nothing stored,
+ * nothing can be silently lost.
+ */
+import site from '../data/site.json';
+import Icon from './Icon.astro';
+
+interface Props {
+  /** Pre-filled message. Keep it short — it appears in their chat box. */
+  message?: string;
+  variant?: 'primary' | 'secondary' | 'onDark';
+  label?: string;
+  class?: string;
+}
+
+const {
+  message = `Hello Dr. Rao, I found your website and would like to ask about a consultation.`,
+  variant = 'primary',
+  label = 'Message Dr. Rao on WhatsApp',
+  class: className = '',
+} = Astro.props;
+
+const href = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
+
+const base =
+  'inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded-md font-semibold ' +
+  'transition-all duration-200 ease-[var(--ease)] cursor-pointer no-underline';
+
+const variants = {
+  primary:
+    'bg-accent text-on-accent hover:shadow-md hover:-translate-y-px',
+  secondary:
+    'bg-transparent text-primary border-2 border-primary hover:bg-primary hover:text-on-primary',
+  onDark:
+    'bg-white text-primary hover:shadow-lg hover:-translate-y-px',
+};
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  class={`${base} ${variants[variant]} ${className}`}
+>
+  <Icon name="whatsapp" size={20} />
+  <span>{label}</span>
+</a>

@@ -1,0 +1,57 @@
+---
+/**
+ * Section — wraps a page section. Owns the band background and vertical rhythm
+ * so no page hand-rolls padding.
+ *
+ * Bands alternate down the page: base -> sand -> base -> sage -> base.
+ * Never put two identical backgrounds next to each other — the seam vanishes
+ * and the page reads as one long slab.
+ */
+interface Props {
+  bg?: 'base' | 'sand' | 'sage' | 'primary';
+  /** Section heading. Renders an <h2>. Omit for sections that supply their own. */
+  title?: string;
+  /** One line under the heading. */
+  lead?: string;
+  /** Centre the heading block. */
+  centered?: boolean;
+  id?: string;
+  class?: string;
+}
+
+const {
+  bg = 'base',
+  title,
+  lead,
+  centered = true,
+  id,
+  class: className = '',
+} = Astro.props;
+
+const backgrounds = {
+  base: 'bg-background',
+  sand: 'bg-muted',
+  sage: 'bg-band',
+  primary: 'bg-primary text-white',
+};
+---
+
+<section id={id} class={`${backgrounds[bg]} py-16 md:py-24 ${className}`}>
+  <div class="container-page">
+    {(title || lead) && (
+      <div class={`mb-12 md:mb-16 ${centered ? 'text-center mx-auto max-w-2xl' : 'max-w-2xl'}`}>
+        {title && (
+          <h2 class={`text-3xl md:text-4xl m-0 ${bg === 'primary' ? 'text-white' : ''}`}>
+            {title}
+          </h2>
+        )}
+        {lead && (
+          <p class={`mt-4 text-lg m-0 ${bg === 'primary' ? 'text-white/80' : 'text-muted-foreground'}`}>
+            {lead}
+          </p>
+        )}
+      </div>
+    )}
+    <slot />
+  </div>
+</section>

@@ -1,0 +1,44 @@
+{
+  "name": "Dr. Roopa Rao Ayurvedic Healing & Beauty Care",
+  "shortName": "Ayurapoorva",
+  "tagline": "Harnessing Ancient Ayurvedic Wisdom for Holistic Health and Natural Beauty",
+
+  "phone": "+91 98958 41747",
+  "phoneHref": "+919895841747",
+  "whatsapp": "919895841747",
+  "email": null,
+
+  "address": {
+    "line1": null,
+    "city": "Kasargod",
+    "state": "Kerala",
+    "pincode": null,
+    "country": "India"
+  },
+
+  "hours": [
+    { "days": "Monday – Saturday", "open": "9:00 am", "close": "6:00 pm", "closed": false },
+    { "days": "Sunday", "open": null, "close": null, "closed": true }
+  ],
+
+  "social": {
+    "instagram": "https://www.instagram.com/ayurapoorvasherbal/",
+    "instagramHandle": "@ayurapoorvasherbal",
+    "facebook": null,
+    "youtube": null
+  },
+
+  "map": {
+    "embedUrl": null
+  },
+
+  "_TODO": [
+    "phone: taken from the current site header — confirm it is current",
+    "whatsapp: confirm this is the same number she uses for WhatsApp business",
+    "email: none found anywhere — does she have one?",
+    "address.line1 / pincode: unconfirmed. City from the Instagram bio.",
+    "hours: placeholder. Confirm real opening hours per day.",
+    "map.embedUrl: needs a Google Maps embed link",
+    "See docs/CONTENT-TODO.md for the full checklist"
+  ]
+}

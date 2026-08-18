@@ -1,0 +1,131 @@
+---
+/**
+ * Footer — deep-green block. All contact detail comes from site.json.
+ * Nullable fields (email, address line, map) hide rather than render blank.
+ */
+import site from '../data/site.json';
+import { url } from '../lib/url';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+
+const nav = [
+  { label: 'Treatments', href: '/treatments/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Journal', href: '/journal/' },
+  { label: 'Contact', href: '/contact/' },
+];
+
+const addressParts = [
+  site.address.line1,
+  site.address.city,
+  site.address.state,
+  site.address.pincode,
+].filter(Boolean);
+
+const year = 2026; // build-time constant; update on the next content pass
+---
+
+<footer class="bg-primary text-white mt-0">
+  <div class="container-page py-16 md:py-20">
+    <div class="grid gap-12 md:grid-cols-3 lg:gap-16">
+
+      <!-- brand -->
+      <div>
+        <Logo tone="light" />
+        <p class="mt-5 text-white/75 text-[0.95rem] leading-relaxed max-w-xs">
+          {site.tagline}
+        </p>
+      </div>
+
+      <!-- nav -->
+      <div>
+        <h2 class="text-white text-sm uppercase tracking-[0.16em] font-semibold mb-5">
+          Explore
+        </h2>
+        <ul class="list-none m-0 p-0 space-y-3">
+          {nav.map((item) => (
+            <li>
+              <a
+                href={url(item.href)}
+                class="text-white/80 no-underline hover:text-white hover:underline
+                       inline-flex min-h-[32px] items-center"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- contact -->
+      <div>
+        <h2 class="text-white text-sm uppercase tracking-[0.16em] font-semibold mb-5">
+          Get in touch
+        </h2>
+        <ul class="list-none m-0 p-0 space-y-4 text-white/80">
+          <li>
+            <a
+              href={`tel:${site.phoneHref}`}
+              class="inline-flex items-center gap-3 min-h-[44px] text-white no-underline
+                     font-semibold hover:underline"
+            >
+              <Icon name="phone" size={18} />
+              {site.phone}
+            </a>
+          </li>
+
+          <li>
+            <a
+              href={`https://wa.me/${site.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-3 min-h-[44px] text-white/85 no-underline hover:underline"
+            >
+              <Icon name="whatsapp" size={18} />
+              WhatsApp
+            </a>
+          </li>
+
+          {site.email && (
+            <li>
+              <a
+                href={`mailto:${site.email}`}
+                class="inline-flex items-center gap-3 min-h-[44px] text-white/85 no-underline hover:underline"
+              >
+                <Icon name="mail" size={18} />
+                {site.email}
+              </a>
+            </li>
+          )}
+
+          {addressParts.length > 0 && (
+            <li class="flex items-start gap-3 pt-1">
+              <span class="mt-1 shrink-0"><Icon name="map-pin" size={18} /></span>
+              <span>{addressParts.join(', ')}</span>
+            </li>
+          )}
+
+          {site.social.instagram && (
+            <li>
+              <a
+                href={site.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-3 min-h-[44px] text-white/85 no-underline hover:underline"
+              >
+                <Icon name="instagram" size={18} />
+                {site.social.instagramHandle}
+              </a>
+            </li>
+          )}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-14 pt-8 border-t border-white/20 flex flex-col sm:flex-row
+                sm:items-center sm:justify-between gap-3 text-white/60 text-sm">
+      <p class="m-0">© {year} {site.name}</p>
+      <p class="m-0">Kerala Ayurveda, practised the traditional way.</p>
+    </div>
+  </div>
+</footer>

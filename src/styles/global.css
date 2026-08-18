@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   AYURAPOORVA DESIGN TOKENS
+   The brand lives here. Reference: docs/design-tokens.md
+   Rule: components use these variables. Never a raw hex.
+
+   Tailwind 4 reads the @theme block and generates utilities from it, but only
+   for its known namespaces. That is why spacing is `--spacing-*` and not
+   `--space-*` — the latter compiles clean and silently generates nothing.
+   Non-namespaced values (durations, z-index, containers) are declared under
+   :root below and used as plain var() in CSS.
+   ========================================================================== */
+
+@theme {
+  /* --- Colour ------------------------------------------------------------
+     Kerala teal-green + warm sand + burnt turmeric.
+     Every pair below was contrast-checked, not eyeballed. See design-tokens.md §1.2 */
+  --color-primary: #0F4C41;            /* deep teal-green  | 9.86:1 on white */
+  --color-on-primary: #FFFFFF;
+  --color-secondary: #2E7D6B;          /* mid teal         | 4.93:1 on white */
+  --color-on-secondary: #FFFFFF;
+  --color-accent: #A55E12;             /* burnt turmeric   | 4.99:1 on white — CTAs ONLY */
+  --color-on-accent: #FFFFFF;
+
+  --color-background: #FBF8F3;         /* warm sand-white */
+  --color-foreground: #1C2B26;         /* 13.93:1 on background */
+  --color-card: #FFFFFF;
+  --color-card-foreground: #1C2B26;
+  --color-muted: #F1EDE4;              /* sand band */
+  --color-muted-foreground: #5A6660;   /* 5.66:1 on background */
+  --color-band: #E7EEE9;               /* sage band */
+  --color-border: #E2DED2;
+  --color-destructive: #B3261E;
+  --color-on-destructive: #FFFFFF;
+  --color-ring: #0F4C41;
+
+  /* --- Type --------------------------------------------------------------
+     Lora for headings, Raleway for body/UI. Self-hosted via @fontsource.
+     No Google CDN request. */
+  --font-heading: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-body: 'Raleway', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Raleway', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text-xs: 0.75rem;      --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;     --text-sm--line-height: 1.5;
+  --text-base: 1rem;       --text-base--line-height: 1.6;   /* floor for body copy */
+  --text-lg: 1.125rem;     --text-lg--line-height: 1.6;
+  --text-xl: 1.25rem;      --text-xl--line-height: 1.4;
+  --text-2xl: 1.5rem;      --text-2xl--line-height: 1.35;
+  --text-3xl: 1.875rem;    --text-3xl--line-height: 1.25;
+  --text-4xl: 2.25rem;     --text-4xl--line-height: 1.2;
+  --text-5xl: 3rem;        --text-5xl--line-height: 1.1;
+  --text-6xl: 3.75rem;     --text-6xl--line-height: 1.05;
+
+  /* --- Spacing -----------------------------------------------------------
+     Density 3/10 — spacious. This site should breathe.
+     Tailwind's numeric scale (p-4, gap-8) still works alongside these names. */
+  --spacing-xs: 0.25rem;   /*  4px */
+  --spacing-sm: 0.5rem;    /*  8px */
+  --spacing-md: 1.5rem;    /* 24px */
+  --spacing-lg: 2rem;      /* 32px */
+  --spacing-xl: 3rem;      /* 48px */
+  --spacing-2xl: 4rem;     /* 64px */
+  --spacing-3xl: 6rem;     /* 96px */
+
+  /* --- Shape -------------------------------------------------------------
+     These deliberately override Tailwind's defaults for radius and shadow. */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px rgb(0 0 0 / 0.10);
+  --shadow-lg: 0 10px 15px rgb(0 0 0 / 0.10);
+  --shadow-xl: 0 20px 25px rgb(0 0 0 / 0.15);
+
+  --ease-brand: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Values Tailwind has no namespace for. Used as plain var() in CSS. */
+:root {
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+  --dur-slow: 300ms;
+  --dur-reveal: 400ms;
+  --stagger: 60ms;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --container-max: 1200px;
+  --container-prose: 68ch;
+
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 100;
+  --z-overlay: 200;
+  --z-modal: 300;
+}
+
+/* ==========================================================================
+   BASE ELEMENTS
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  color: var(--color-primary);
+  text-wrap: balance;      /* stops a one-word orphan on the last line */
+}
+
+p, li {
+  text-wrap: pretty;
+}
+
+/* Focus. Never remove this — keyboard users have nothing else to go on. */
+:focus-visible {
+  outline: 3px solid var(--color-ring);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Skip link — visually hidden until focused. First thing in <body>. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: var(--z-modal);
+  padding: 0.75rem 1.25rem;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-radius: 0 0 var(--radius-md) 0;
+  font-weight: 600;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+/* ==========================================================================
+   UTILITIES
+   ========================================================================== */
+
+.container-page {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 1.25rem;     /* 20px gutter on mobile */
+}
+@media (min-width: 768px) {
+  .container-page { padding-inline: 2rem; }
+}
+
+.prose-col {
+  max-width: var(--container-prose);
+}
+
+/* Scroll reveal. Elements start hidden and are revealed by an
+   IntersectionObserver adding .is-visible. If JS never runs, the
+   `no-js` fallback below keeps everything visible. */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity var(--dur-reveal) var(--ease),
+    transform var(--dur-reveal) var(--ease);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+html.no-js .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   Not optional. Handled globally so no component can escape it.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

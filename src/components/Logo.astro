@@ -1,0 +1,41 @@
+---
+/**
+ * Logo — inline SVG leaf mark plus the wordmark.
+ *
+ * TODO: the practice has a real logo (a small raster favicon on the old
+ * WordPress site). Replace this mark once a vector version is supplied.
+ * See docs/CONTENT-TODO.md §7.
+ */
+interface Props {
+  /** 'dark' for light backgrounds, 'light' for the green footer. */
+  tone?: 'dark' | 'light';
+  class?: string;
+}
+const { tone = 'dark', class: className = '' } = Astro.props;
+
+const mark = tone === 'light' ? 'text-[var(--color-band)]' : 'text-[var(--color-secondary)]';
+const word = tone === 'light' ? 'text-white' : 'text-[var(--color-primary)]';
+const sub  = tone === 'light' ? 'text-[var(--color-band)]/80' : 'text-[var(--color-muted-foreground)]';
+---
+
+<span class={`inline-flex items-center gap-3 ${className}`}>
+  <svg
+    width="34" height="34" viewBox="0 0 40 40" fill="none"
+    class={mark} aria-hidden="true"
+  >
+    <!-- leaf -->
+    <path
+      d="M20 4C11 8 6 14 6 22a14 14 0 0 0 28 0c0-8-5-14-14-18Z"
+      stroke="currentColor" stroke-width="1.6" fill="none"
+    />
+    <!-- central vein -->
+    <path d="M20 8v24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+    <!-- side veins -->
+    <path d="M20 15l-6 4M20 15l6 4M20 22l-6 4M20 22l6 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
+  </svg>
+
+  <span class="flex flex-col leading-none">
+    <span class={`font-heading text-xl font-medium tracking-tight ${word}`}>Ayurapoorva</span>
+    <span class={`text-[0.68rem] uppercase tracking-[0.18em] mt-1 ${sub}`}>Dr. Roopa Rao</span>
+  </span>
+</span>

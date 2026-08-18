@@ -1,0 +1,70 @@
+---
+/**
+ * Seo — everything that goes in <head> for findability and sharing.
+ * Only BaseLayout renders this. Pages never write meta tags directly.
+ */
+import site from '../data/site.json';
+import { url } from '../lib/url';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  noindex?: boolean;
+}
+
+const { title, description, image, noindex = false } = Astro.props;
+
+// Astro.site is set in astro.config.mjs, so canonical URLs are absolute.
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image ?? url('/og-default.svg'), Astro.site).href;
+
+// The page title already carries the practice name on the homepage.
+const fullTitle = title === site.name ? title : `${title} — ${site.shortName}`;
+
+// LocalBusiness structured data. Fields we have not confirmed are omitted
+// rather than filled with a guess — a wrong address in structured data is
+// worse than no address, because Google will publish it.
+const jsonLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': ['HealthAndBeautyBusiness', 'MedicalBusiness'],
+  name: site.name,
+  alternateName: site.shortName,
+  description: site.tagline,
+  url: Astro.site?.href,
+  telephone: site.phoneHref,
+  address: {
+    '@type': 'PostalAddress',
+    ...(site.address.line1 ? { streetAddress: site.address.line1 } : {}),
+    addressLocality: site.address.city,
+    addressRegion: site.address.state,
+    ...(site.address.pincode ? { postalCode: site.address.pincode } : {}),
+    addressCountry: 'IN',
+  },
+  ...(site.email ? { email: site.email } : {}),
+  sameAs: [site.social.instagram, site.social.facebook, site.social.youtube].filter(Boolean),
+};
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+<meta name="theme-color" content="#0F4C41" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:locale" content="en_IN" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />

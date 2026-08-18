@@ -1,0 +1,129 @@
+---
+/**
+ * Header — sticky top bar. Logo, nav, phone, mobile menu.
+ * Nav links go through url() so they survive the `base` path.
+ */
+import site from '../data/site.json';
+import { url, isCurrent } from '../lib/url';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+
+const nav = [
+  { label: 'Treatments', href: '/treatments/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Journal', href: '/journal/' },
+  { label: 'Contact', href: '/contact/' },
+];
+
+const here = Astro.url.pathname;
+---
+
+<header
+  class="sticky top-0 bg-background/95 backdrop-blur-sm border-b border-border"
+  style="z-index: var(--z-sticky)"
+>
+  <div class="container-page flex items-center justify-between gap-4 py-4">
+    <a href={url('/')} class="no-underline shrink-0" aria-label={`${site.shortName} — home`}>
+      <Logo />
+    </a>
+
+    <!-- desktop nav -->
+    <nav class="hidden md:flex items-center gap-8" aria-label="Main">
+      {nav.map((item) => (
+        <a
+          href={url(item.href)}
+          aria-current={isCurrent(item.href, here) ? 'page' : undefined}
+          class="text-foreground no-underline font-medium text-[0.95rem] py-2
+                 border-b-2 border-transparent transition-colors duration-150
+                 hover:text-primary hover:border-secondary
+                 aria-[current=page]:text-primary aria-[current=page]:border-primary"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href={`tel:${site.phoneHref}`}
+        class="hidden sm:inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-md
+               text-primary font-semibold no-underline text-[0.95rem]
+               border-2 border-primary transition-colors duration-200
+               hover:bg-primary hover:text-on-primary"
+      >
+        <Icon name="phone" size={18} />
+        <span class="hidden lg:inline">{site.phone}</span>
+        <span class="lg:hidden">Call</span>
+      </a>
+
+      <!-- mobile menu toggle -->
+      <button
+        type="button"
+        id="nav-toggle"
+        class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-md
+               text-primary border-2 border-border cursor-pointer bg-transparent"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Open menu"
+      >
+        <Icon name="menu" size={22} class="block" />
+      </button>
+    </div>
+  </div>
+
+  <!-- mobile nav panel -->
+  <nav
+    id="mobile-nav"
+    hidden
+    aria-label="Main"
+    class="md:hidden border-t border-border bg-background"
+  >
+    <ul class="container-page list-none m-0 py-2">
+      {nav.map((item) => (
+        <li class="border-b border-border/60 last:border-0">
+          <a
+            href={url(item.href)}
+            aria-current={isCurrent(item.href, here) ? 'page' : undefined}
+            class="flex items-center min-h-[52px] text-foreground no-underline font-medium
+                   aria-[current=page]:text-primary"
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+      <li class="py-3 sm:hidden">
+        <a
+          href={`tel:${site.phoneHref}`}
+          class="inline-flex items-center gap-2 min-h-[44px] text-primary font-semibold no-underline"
+        >
+          <Icon name="phone" size={18} />
+          {site.phone}
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const panel = document.getElementById('mobile-nav');
+
+  if (toggle && panel) {
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      toggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
+      panel.hidden = open;
+    });
+
+    // Escape closes it and returns focus to the button.
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open menu');
+        panel.hidden = true;
+        toggle.focus();
+      }
+    });
+  }
+</script>

@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import site from '../data/site.json';
+---
+
+<BaseLayout
+  title={site.name}
+  description="Traditional Kerala Ayurvedic treatment for skin, hair and everyday health, with Dr. Roopa Rao in Kasargod, Kerala. Unhurried consultations, herbal remedies made in-house."
+>
+  <Hero />
+</BaseLayout>
