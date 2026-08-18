@@ -80,7 +80,11 @@ are plausible, not confirmed.
 
 ## 7. Photography
 
-Everything is free-licence stock right now, logged in `public/CLAUDE.md`.
+**All nine photos on the site are free-licence Unsplash stock**, sitting in
+`src/assets/photos/` and credited in `public/CLAUDE.md`. None of them shows Dr.
+Rao, her clinic, or her actual products — they were chosen so that no image
+implies a person, room or product that does not exist. The About-page portrait
+is a marked SVG placeholder, not a photo of a stranger.
 
 - [ ] Photo of Dr. Roopa Rao
 - [ ] Photos of the clinic — outside and treatment room

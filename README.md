@@ -5,7 +5,9 @@ Ayurvedic practice.
 
 Static site. No server, no database, no accounts, no monthly cost.
 
-**Status:** documentation and design complete. Code scaffold not yet built.
+**Status:** built and building clean. 16 pages, verified in a real browser at
+375px and 1440px. Not yet pushed to GitHub, and the live `ayurapoorva.com`
+domain is untouched — it still runs the old WordPress site.
 
 ---
 

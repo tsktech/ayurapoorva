@@ -114,6 +114,19 @@ Load only the weights used: Lora 400/500/600, Raleway 300/400/500/600.
 Density **3/10 — spacious**. This site should breathe. Generous whitespace is
 most of what makes it read as premium.
 
+> **These live under `:root`, deliberately NOT inside Tailwind's `@theme` block.**
+>
+> Tailwind 4 resolves `max-w-*`, `w-*` and `h-*` against the **spacing**
+> namespace when a matching t-shirt key exists. Declaring `--spacing-xl: 3rem`
+> inside `@theme` therefore rewrote `max-w-xl` from 36rem to **3rem** and
+> collapsed every prose column on the site to 48px wide — one word per line.
+>
+> The build reported 0 errors the whole time. It was only caught by
+> screenshotting the page and then grepping the compiled CSS.
+>
+> **In markup, use Tailwind's numeric scale** (`p-6`, `gap-8`, `py-24`). The
+> named values below are for hand-written CSS in `global.css` only.
+
 | Token | Value | Use |
 |---|---|---|
 | `--space-xs` | 4px | Tight gaps inside a control |

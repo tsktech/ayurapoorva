@@ -115,3 +115,34 @@ That only works if rule 1 holds.
 This project uses the `@tailwindcss/vite` plugin, installed with
 `npx astro add tailwind`. There is no `tailwind.config.js` — tokens are declared
 in the `@theme` block above.
+
+---
+
+## The trap in `@theme` — read before adding a token
+
+**Do not add `--spacing-xs/sm/md/lg/xl` keys to `@theme`.** It looks harmless
+and it silently breaks the layout.
+
+Tailwind 4 resolves `max-w-*`, `w-*` and `h-*` against the **spacing** namespace
+when a matching t-shirt key exists. So declaring `--spacing-xl: 3rem` rewrote:
+
+```css
+.max-w-xl { max-width: var(--spacing-xl) }   /* 3rem, was 36rem */
+```
+
+Every prose column on the site collapsed to 48px wide and body text wrapped one
+word per line. **`astro check` reported 0 errors, 0 warnings the entire time.**
+It was found by screenshotting the page and grepping the compiled CSS.
+
+Named spacing now lives under `:root` as `--space-*`. Markup uses Tailwind's
+numeric scale (`p-6`, `gap-8`, `py-24`).
+
+**The general rule:** before adding a token to `@theme`, check whether the name
+collides with a built-in Tailwind scale. Then build and grep `dist/_astro/*.css`
+to confirm the utility resolves to what you expect:
+
+```bash
+grep -oE '\.max-w-xl\{[^}]*\}' dist/_astro/*.css
+```
+
+A clean build is not evidence the tokens are right.
