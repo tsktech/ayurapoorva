@@ -1,0 +1,53 @@
+---
+/**
+ * TrustStrip — three or four compact facts under the hero.
+ *
+ * Deliberately does NOT claim years of practice or a qualification. Those are
+ * unverified, and inventing a credential for a real doctor is exactly the
+ * failure mode this project is built to avoid. Each item below is either
+ * observable or a description of how she works, not a claim about her.
+ *
+ * TODO: once Dr. Rao confirms her qualification and years in practice, one of
+ * these should become "BAMS, N years in practice". See docs/CONTENT-TODO.md.
+ */
+import Icon from './Icon.astro';
+
+const items = [
+  {
+    icon: 'users',
+    title: 'Treated by one practitioner',
+    note: 'You see Dr. Rao at every visit, not a rotating team.',
+  },
+  {
+    icon: 'clock',
+    title: 'Unhurried consultations',
+    note: 'The first appointment is mostly conversation.',
+  },
+  {
+    icon: 'leaf',
+    title: 'Remedies made in-house',
+    note: 'Her own herbal preparations, not off-the-shelf stock.',
+  },
+  {
+    icon: 'map-pin',
+    title: 'Kasargod, Kerala',
+    note: 'Traditional Kerala Ayurveda, practised where it comes from.',
+  },
+] as const;
+---
+
+<div class="bg-background border-b border-border">
+  <div class="container-page py-10 md:py-12">
+    <ul class="list-none m-0 p-0 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {items.map((item, i) => (
+        <li class="reveal flex items-start gap-3.5" data-reveal-index={i}>
+          <span class="shrink-0 mt-0.5 text-secondary"><Icon name={item.icon} size={22} /></span>
+          <span class="flex flex-col">
+            <span class="font-semibold text-primary leading-snug">{item.title}</span>
+            <span class="mt-1 text-[0.9rem] text-muted-foreground leading-relaxed">{item.note}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>

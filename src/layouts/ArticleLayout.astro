@@ -1,0 +1,75 @@
+---
+/**
+ * ArticleLayout — one treatment or one journal post.
+ * PageLayout plus prose typography, a meta line, and a closing CTA.
+ */
+import PageLayout from './PageLayout.astro';
+import WhatsAppCTA from '../components/WhatsAppCTA.astro';
+import Icon from '../components/Icon.astro';
+import { url } from '../lib/url';
+
+interface Props {
+  title: string;
+  description: string;
+  lead?: string;
+  /** Small facts under the heading, e.g. duration or date. */
+  meta?: string[];
+  /** Where the "back" link goes, and what it says. */
+  backHref: string;
+  backLabel: string;
+  /** Pre-filled WhatsApp message for the closing CTA. Omit to hide the CTA. */
+  ctaMessage?: string;
+  ctaHeading?: string;
+}
+
+const {
+  title, description, lead, meta = [],
+  backHref, backLabel, ctaMessage, ctaHeading,
+} = Astro.props;
+---
+
+<PageLayout title={title} description={description} lead={lead}>
+  <div class="container-page py-14 md:py-20">
+    <a
+      href={url(backHref)}
+      class="inline-flex items-center gap-2 min-h-[44px] text-primary font-semibold
+             no-underline hover:underline underline-offset-4"
+    >
+      <Icon name="arrow-left" size={18} />
+      {backLabel}
+    </a>
+
+    {meta.length > 0 && (
+      <ul class="mt-6 mb-0 list-none p-0 flex flex-wrap gap-x-5 gap-y-2 text-muted-foreground">
+        {meta.map((m) => <li>{m}</li>)}
+      </ul>
+    )}
+
+    <div
+      class="mt-8 prose-col text-lg leading-relaxed
+             [&>p]:mb-6
+             [&>h2]:text-2xl [&>h2]:md:text-3xl [&>h2]:mt-12 [&>h2]:mb-4
+             [&>h3]:text-xl [&>h3]:mt-9 [&>h3]:mb-3
+             [&>ul]:mb-6 [&>ul]:pl-6 [&>ul]:list-disc [&>ul>li]:mb-2
+             [&>ol]:mb-6 [&>ol]:pl-6 [&>ol]:list-decimal [&>ol>li]:mb-2
+             [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-2
+             [&_strong]:font-semibold [&_strong]:text-primary
+             [&_em]:italic"
+    >
+      <slot />
+    </div>
+
+    {ctaMessage && (
+      <aside class="mt-14 bg-band border border-border rounded-xl p-7 md:p-9">
+        <h2 class="text-2xl m-0">{ctaHeading ?? 'Want to ask about this?'}</h2>
+        <p class="mt-3 mb-0 text-muted-foreground leading-relaxed max-w-xl">
+          Message Dr. Rao directly. She will tell you honestly whether this is
+          the right treatment for what you have described.
+        </p>
+        <div class="mt-6">
+          <WhatsAppCTA message={ctaMessage} />
+        </div>
+      </aside>
+    )}
+  </div>
+</PageLayout>

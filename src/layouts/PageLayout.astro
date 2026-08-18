@@ -1,0 +1,34 @@
+---
+/**
+ * PageLayout — BaseLayout plus a page title block and a content column.
+ * Used by About, Contact, Treatments index and Journal index.
+ */
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /** The <h1>. Defaults to `title` — set it when the tab title should differ. */
+  heading?: string;
+  lead?: string;
+  image?: string;
+  noindex?: boolean;
+}
+
+const { title, description, heading, lead, image, noindex } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} image={image} noindex={noindex}>
+  <div class="bg-muted border-b border-border">
+    <div class="container-page py-14 md:py-20">
+      <h1 class="text-4xl md:text-5xl m-0 max-w-3xl">{heading ?? title}</h1>
+      {lead && (
+        <p class="mt-5 mb-0 text-lg md:text-xl text-foreground/80 max-w-2xl leading-relaxed">
+          {lead}
+        </p>
+      )}
+    </div>
+  </div>
+
+  <slot />
+</BaseLayout>

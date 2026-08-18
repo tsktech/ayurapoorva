@@ -1,0 +1,70 @@
+---
+/**
+ * TreatmentCard — one treatment. Used on the homepage and the treatments index.
+ *
+ * The whole card is clickable, but the link is a real <a> around the title so
+ * it is keyboard reachable. The ::after trick expands the hit area to the card
+ * without making a div pretend to be a link.
+ */
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../lib/url';
+import { CONCERN_LABELS } from '../content.config';
+import Icon from './Icon.astro';
+
+interface Props {
+  treatment: CollectionEntry<'treatments'>;
+  index?: number;
+}
+
+const { treatment, index = 0 } = Astro.props;
+const { title, summary, concerns, duration, goodFor } = treatment.data;
+---
+
+<article
+  class="reveal group relative flex flex-col h-full bg-card border border-border rounded-lg
+         p-6 shadow-md transition-all duration-200 ease-[var(--ease)]
+         hover:shadow-lg hover:-translate-y-0.5 focus-within:shadow-lg"
+  data-reveal-index={index}
+  data-concerns={concerns.join(' ')}
+>
+  <div class="flex items-start justify-between gap-3">
+    <h3 class="text-xl m-0">
+      <a
+        href={url(`/treatments/${treatment.id}/`)}
+        class="no-underline text-primary
+               after:absolute after:inset-0 after:content-['']"
+      >
+        {title}
+      </a>
+    </h3>
+    <span class="shrink-0 text-secondary opacity-70 transition-transform duration-200
+                 group-hover:translate-x-0.5">
+      <Icon name="arrow-right" size={20} />
+    </span>
+  </div>
+
+  <p class="mt-3 mb-0 text-muted-foreground leading-relaxed">{summary}</p>
+
+  <ul class="mt-5 mb-0 list-none p-0 space-y-2 text-[0.95rem]">
+    {goodFor.slice(0, 3).map((item) => (
+      <li class="flex items-start gap-2.5">
+        <span class="mt-0.5 shrink-0 text-secondary"><Icon name="check" size={16} /></span>
+        <span>{item}</span>
+      </li>
+    ))}
+  </ul>
+
+  <div class="mt-6 pt-5 border-t border-border flex flex-wrap items-center gap-x-4 gap-y-2">
+    <span class="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+      <Icon name="clock" size={15} />
+      {duration}
+    </span>
+    <span class="flex flex-wrap gap-1.5">
+      {concerns.slice(0, 2).map((c) => (
+        <span class="inline-block text-xs px-2.5 py-1 rounded-sm bg-band text-primary font-medium">
+          {CONCERN_LABELS[c]}
+        </span>
+      ))}
+    </span>
+  </div>
+</article>

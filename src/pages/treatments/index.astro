@@ -1,0 +1,123 @@
+---
+/**
+ * Treatments index. Client-side filter by concern over a static list —
+ * no framework, no fetch, and every treatment is in the HTML for search
+ * engines and for anyone with JavaScript off.
+ */
+import { getCollection } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import TreatmentCard from '../../components/TreatmentCard.astro';
+import Section from '../../components/Section.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { CONCERNS, CONCERN_LABELS } from '../../content.config';
+
+const treatments = (await getCollection('treatments'))
+  .filter((t) => !t.data.draft)
+  .sort((a, b) => a.data.order - b.data.order);
+
+// Only offer a filter for concerns that actually have a treatment behind them.
+const used = CONCERNS.filter((c) => treatments.some((t) => t.data.concerns.includes(c)));
+---
+
+<PageLayout
+  title="Treatments"
+  description="Kerala Ayurvedic treatments offered by Dr. Roopa Rao — consultation, Abhyanga, Shirodhara, Takradhara, Njavara Kizhi, hair and skin care."
+  lead="Every treatment here starts with a consultation. The same complaint does not get the same treatment in every person, which is the part that cannot be shortcut."
+>
+  <Section bg="base">
+    <div class="mb-10">
+      <h2 class="sr-only">Filter treatments by concern</h2>
+      <div class="flex flex-wrap gap-2.5" role="group" aria-label="Filter treatments by concern">
+        <button
+          type="button" data-filter="all" aria-pressed="true"
+          class="filter-chip min-h-[44px] px-5 py-2 rounded-full border-2 font-medium cursor-pointer
+                 transition-colors duration-200
+                 border-primary bg-primary text-on-primary
+                 aria-[pressed=false]:bg-transparent aria-[pressed=false]:text-primary
+                 aria-[pressed=false]:border-border aria-[pressed=false]:hover:border-primary"
+        >
+          All treatments
+        </button>
+        {used.map((c) => (
+          <button
+            type="button" data-filter={c} aria-pressed="false"
+            class="filter-chip min-h-[44px] px-5 py-2 rounded-full border-2 font-medium cursor-pointer
+                   transition-colors duration-200
+                   border-primary bg-primary text-on-primary
+                   aria-[pressed=false]:bg-transparent aria-[pressed=false]:text-primary
+                   aria-[pressed=false]:border-border aria-[pressed=false]:hover:border-primary"
+          >
+            {CONCERN_LABELS[c]}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <ul id="treatment-list" class="list-none m-0 p-0 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {treatments.map((t, i) => (
+        <li class="contents"><TreatmentCard treatment={t} index={i} /></li>
+      ))}
+    </ul>
+
+    <p
+      id="no-matches" hidden
+      class="mt-10 text-center text-lg text-muted-foreground"
+    >
+      No treatments listed under that concern yet. Message Dr. Rao and ask &mdash;
+      the list on this site is not everything she does.
+    </p>
+
+    <p class="sr-only" role="status" aria-live="polite" id="filter-status"></p>
+  </Section>
+
+  <Section bg="primary">
+    <ContactBand />
+  </Section>
+</PageLayout>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('.filter-chip');
+  const cards = document.querySelectorAll<HTMLElement>('#treatment-list [data-concerns]');
+  const empty = document.getElementById('no-matches');
+  const status = document.getElementById('filter-status');
+
+  function apply(filter: string) {
+    let shown = 0;
+    cards.forEach((card) => {
+      const list = (card.dataset.concerns ?? '').split(' ');
+      const match = filter === 'all' || list.includes(filter);
+      // The <li> is display:contents, so hide the card element itself.
+      card.style.display = match ? '' : 'none';
+      if (match) shown += 1;
+    });
+
+    if (empty) empty.hidden = shown > 0;
+    if (status) {
+      status.textContent =
+        shown === 0
+          ? 'No treatments match that filter.'
+          : `Showing ${shown} treatment${shown === 1 ? '' : 's'}.`;
+    }
+  }
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      const filter = chip.dataset.filter ?? 'all';
+      apply(filter);
+
+      // Keep the URL shareable without adding a history entry per click.
+      const next = new URL(window.location.href);
+      if (filter === 'all') next.searchParams.delete('concern');
+      else next.searchParams.set('concern', filter);
+      window.history.replaceState({}, '', next);
+    });
+  });
+
+  // Honour ?concern=hair coming in from the homepage concern grid.
+  const initial = new URL(window.location.href).searchParams.get('concern');
+  if (initial) {
+    const target = Array.from(chips).find((c) => c.dataset.filter === initial);
+    if (target) target.click();
+  }
+</script>

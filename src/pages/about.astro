@@ -1,0 +1,103 @@
+---
+import { getEntry, render } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import Section from '../components/Section.astro';
+import DoctorBio from '../components/DoctorBio.astro';
+import ContactBand from '../components/ContactBand.astro';
+import Icon from '../components/Icon.astro';
+
+const doctor = await getEntry('doctors', 'roopa-rao');
+if (!doctor) throw new Error('Missing src/content/doctors/roopa-rao.md');
+const { Content } = await render(doctor);
+
+const doshas = [
+  {
+    name: 'Vata',
+    icon: 'moon',
+    note: 'Movement. Associated with dryness, cold and irregularity — and with anxiety, poor sleep and stiff joints when it is disturbed.',
+  },
+  {
+    name: 'Pitta',
+    icon: 'sparkles',
+    note: 'Transformation. Associated with heat and sharpness — and with inflamed skin, acidity and irritability when it is disturbed.',
+  },
+  {
+    name: 'Kapha',
+    icon: 'droplet',
+    note: 'Structure. Associated with heaviness and moisture — and with congestion, sluggishness and weight gain when it is disturbed.',
+  },
+] as const;
+
+const firstVisit = [
+  'You talk, mostly. What the problem is and how long it has been there.',
+  'Dr. Rao asks about food, sleep, work and daily routine. These are not small talk — they are the diagnosis.',
+  'She examines you traditionally, which includes reading the pulse.',
+  'You leave with a plan. Treatment is usually booked for a separate visit.',
+];
+---
+
+<PageLayout
+  title="About"
+  heading="About the Practice"
+  description="Dr. Roopa Rao practises traditional Kerala Ayurveda in Kasargod, treating skin, hair and everyday health complaints, and preparing her own herbal remedies."
+  lead="A small practice, run by one practitioner, working the traditional way."
+>
+  <Section bg="base">
+    <DoctorBio doctor={doctor} variant="full">
+      <Content />
+    </DoctorBio>
+  </Section>
+
+  <Section
+    bg="sand"
+    title="What Your First Visit Looks Like"
+    lead="No treatment is booked before the consultation. There is a reason for that."
+  >
+    <ol class="list-none m-0 p-0 mx-auto max-w-2xl space-y-6 counter-reset">
+      {firstVisit.map((step, i) => (
+        <li class="reveal flex items-start gap-5" data-reveal-index={i}>
+          <span
+            class="shrink-0 grid place-items-center w-10 h-10 rounded-full bg-primary
+                   text-on-primary font-semibold tabular-nums"
+            aria-hidden="true"
+          >
+            {i + 1}
+          </span>
+          <span class="text-lg leading-relaxed pt-1">{step}</span>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section
+    bg="base"
+    title="The Dosha Idea, Plainly"
+    lead="This is the part of Ayurveda that sounds mystical and is not. It is a way of describing what a body tends to do."
+  >
+    <ul class="list-none m-0 p-0 grid gap-6 md:grid-cols-3">
+      {doshas.map((d, i) => (
+        <li
+          class="reveal bg-card border border-border rounded-lg p-6 shadow-sm"
+          data-reveal-index={i}
+        >
+          <span class="grid place-items-center w-12 h-12 rounded-full bg-band text-primary">
+            <Icon name={d.icon} size={24} />
+          </span>
+          <h3 class="mt-5 text-xl m-0">{d.name}</h3>
+          <p class="mt-3 mb-0 text-muted-foreground leading-relaxed">{d.note}</p>
+        </li>
+      ))}
+    </ul>
+
+    <p class="mt-10 mx-auto max-w-2xl text-center text-muted-foreground leading-relaxed">
+      Everyone has all three. What differs is the proportion, and that is your
+      <em>prakriti</em> — your constitution. It is why two people with the same
+      complaint can need opposite treatments, and why an Ayurvedic consultation
+      spends so long on questions that seem unrelated.
+    </p>
+  </Section>
+
+  <Section bg="primary">
+    <ContactBand />
+  </Section>
+</PageLayout>

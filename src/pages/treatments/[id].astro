@@ -1,0 +1,51 @@
+---
+/**
+ * One treatment. A template, not a page — getStaticPaths() builds one page per
+ * markdown file in the treatments collection.
+ *
+ * Astro 7 keys collection entries by `id`, which is why the file is [id].astro
+ * and not [slug].astro.
+ */
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { CONCERN_LABELS } from '../../content.config';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const treatments = await getCollection('treatments');
+  return treatments
+    .filter((t) => !t.data.draft)
+    .map((treatment) => ({
+      params: { id: treatment.id },
+      props: { treatment },
+    }));
+};
+
+interface Props {
+  treatment: CollectionEntry<'treatments'>;
+}
+
+const { treatment } = Astro.props;
+const { title, summary, duration, concerns, goodFor } = treatment.data;
+const { Content } = await render(treatment);
+
+const meta = [duration, concerns.map((c) => CONCERN_LABELS[c]).join(', ')];
+---
+
+<ArticleLayout
+  title={title}
+  description={summary}
+  lead={summary}
+  meta={meta}
+  backHref="/treatments/"
+  backLabel="All treatments"
+  ctaHeading={`Is ${title} right for you?`}
+  ctaMessage={`Hello Dr. Rao, I read about ${title} on your website and would like to know if it suits my problem.`}
+>
+  <Content />
+
+  <h2>Good for</h2>
+  <ul>
+    {goodFor.map((item) => <li>{item}</li>)}
+  </ul>
+</ArticleLayout>

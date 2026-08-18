@@ -1,12 +1,92 @@
 ---
+/**
+ * Homepage. Section order and the reasoning behind it: docs/PRD.md section 4.1.
+ * Social proof sits before the closing CTA; a CTA also sits in the hero for
+ * anyone who has already decided.
+ *
+ * Bands alternate base -> sand -> base -> sage -> base so the page has rhythm.
+ */
+import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
 import Hero from '../components/Hero.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import ConcernGrid from '../components/ConcernGrid.astro';
+import TreatmentCard from '../components/TreatmentCard.astro';
+import DoctorBio from '../components/DoctorBio.astro';
+import ProductsBand from '../components/ProductsBand.astro';
+import TestimonialCarousel from '../components/TestimonialCarousel.astro';
+import ContactBand from '../components/ContactBand.astro';
+import Icon from '../components/Icon.astro';
 import site from '../data/site.json';
+import { url } from '../lib/url';
+
+const featured = (await getCollection('treatments'))
+  .filter((t) => !t.data.draft)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+
+const doctor = await getEntry('doctors', 'roopa-rao');
 ---
 
 <BaseLayout
   title={site.name}
-  description="Traditional Kerala Ayurvedic treatment for skin, hair and everyday health, with Dr. Roopa Rao in Kasargod, Kerala. Unhurried consultations, herbal remedies made in-house."
+  description="Traditional Kerala Ayurvedic treatment for skin, hair and everyday health with Dr. Roopa Rao in Kasargod, Kerala. Unhurried consultations and herbal remedies made in the clinic."
 >
   <Hero />
+  <TrustStrip />
+
+  <Section
+    bg="base"
+    title="What We Help With"
+    lead="Come with the problem, not with a treatment in mind. The right treatment is decided after the consultation."
+  >
+    <ConcernGrid />
+  </Section>
+
+  <Section
+    bg="sand"
+    title="Treatments"
+    lead="A few of the treatments offered. Every one of them starts with a consultation."
+  >
+    <ul class="list-none m-0 p-0 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {featured.map((t, i) => (
+        <li class="contents"><TreatmentCard treatment={t} index={i} /></li>
+      ))}
+    </ul>
+
+    <div class="mt-12 text-center">
+      <a
+        href={url('/treatments/')}
+        class="inline-flex items-center gap-2 min-h-[44px] px-6 py-3 rounded-md font-semibold
+               no-underline cursor-pointer border-2 border-primary text-primary
+               transition-all duration-200 hover:bg-primary hover:text-on-primary"
+      >
+        See all treatments
+        <Icon name="arrow-right" size={18} />
+      </a>
+    </div>
+  </Section>
+
+  {doctor && (
+    <Section bg="base">
+      <DoctorBio doctor={doctor} variant="short" />
+    </Section>
+  )}
+
+  <Section bg="sage">
+    <ProductsBand />
+  </Section>
+
+  <Section
+    bg="base"
+    title="Patient Stories"
+    lead="What people say after being treated here."
+  >
+    <TestimonialCarousel />
+  </Section>
+
+  <Section bg="primary">
+    <ContactBand />
+  </Section>
 </BaseLayout>

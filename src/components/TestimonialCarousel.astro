@@ -1,0 +1,148 @@
+---
+/**
+ * TestimonialCarousel — patient quotes.
+ *
+ * Only renders entries with consent: true. If there are none, it renders an
+ * honest empty state rather than invented quotes. That empty state is the
+ * correct output right now and should not be "fixed" by making some up.
+ *
+ * Accessibility: prev/next buttons expose every slide without dragging,
+ * rotation stops on hover and focus, and auto-rotation never starts under
+ * prefers-reduced-motion.
+ */
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+import WhatsAppCTA from './WhatsAppCTA.astro';
+
+const all = await getCollection('testimonials');
+const quotes = all.filter((t) => t.data.consent === true);
+---
+
+{quotes.length === 0 ? (
+  <div class="reveal mx-auto max-w-2xl text-center">
+    <span class="inline-flex text-secondary/50"><Icon name="quote" size={40} /></span>
+    <p class="mt-5 mb-0 text-lg text-muted-foreground leading-relaxed">
+      Patient stories will appear here once people have given their permission
+      to share them. We would rather show nothing than put words in somebody
+      else&rsquo;s mouth.
+    </p>
+    <p class="mt-6 mb-0 text-muted-foreground">
+      If Dr. Rao has treated you and you are happy to be quoted, do get in touch.
+    </p>
+    <div class="mt-8 flex justify-center">
+      <WhatsAppCTA
+        variant="secondary"
+        label="Share your experience"
+        message="Hello Dr. Rao, I would be happy to share my experience for the website."
+      />
+    </div>
+  </div>
+) : (
+  <div
+    class="relative mx-auto max-w-3xl"
+    data-carousel
+    aria-roledescription="carousel"
+    aria-label="Patient stories"
+  >
+    <div data-carousel-viewport class="overflow-hidden">
+      <ul class="list-none m-0 p-0 flex transition-transform duration-500 ease-[var(--ease)]"
+          data-carousel-track>
+        {quotes.map((t, i) => (
+          <li
+            class="min-w-full px-1"
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${quotes.length}`}
+            aria-hidden={i === 0 ? undefined : 'true'}
+          >
+            <figure class="bg-card border border-border rounded-xl p-8 md:p-10 shadow-md m-0 text-center">
+              <span class="inline-flex text-secondary/40"><Icon name="quote" size={32} /></span>
+              <blockquote class="mt-5 mb-0 text-xl md:text-2xl font-heading leading-relaxed text-foreground">
+                {t.data.quote}
+              </blockquote>
+              <figcaption class="mt-6 text-muted-foreground">
+                <span class="font-semibold text-primary">{t.data.name}</span>
+                {t.data.concern && <span> · {t.data.concern}</span>}
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    {quotes.length > 1 && (
+      <div class="mt-6 flex items-center justify-center gap-3">
+        <button
+          type="button" data-carousel-prev
+          class="grid place-items-center w-11 h-11 rounded-full border-2 border-primary
+                 text-primary bg-transparent cursor-pointer transition-colors duration-200
+                 hover:bg-primary hover:text-on-primary"
+          aria-label="Previous story"
+        >
+          <Icon name="arrow-left" size={18} />
+        </button>
+        <span data-carousel-status class="text-sm text-muted-foreground tabular-nums" aria-live="polite">
+          1 / {quotes.length}
+        </span>
+        <button
+          type="button" data-carousel-next
+          class="grid place-items-center w-11 h-11 rounded-full border-2 border-primary
+                 text-primary bg-transparent cursor-pointer transition-colors duration-200
+                 hover:bg-primary hover:text-on-primary"
+          aria-label="Next story"
+        >
+          <Icon name="arrow-right" size={18} />
+        </button>
+      </div>
+    )}
+  </div>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-carousel-track]');
+    const slides = Array.from(root.querySelectorAll<HTMLElement>('[aria-roledescription="slide"]'));
+    const status = root.querySelector<HTMLElement>('[data-carousel-status]');
+    const prev = root.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-carousel-next]');
+    if (!track || slides.length < 2) return;
+
+    let index = 0;
+    let timer: number | undefined;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function show(i: number) {
+      index = (i + slides.length) % slides.length;
+      track!.style.transform = `translateX(-${index * 100}%)`;
+      slides.forEach((s, n) => {
+        // Hide off-screen slides from assistive tech and from tab order.
+        if (n === index) s.removeAttribute('aria-hidden');
+        else s.setAttribute('aria-hidden', 'true');
+      });
+      if (status) status.textContent = `${index + 1} / ${slides.length}`;
+    }
+
+    function stop() {
+      if (timer) window.clearInterval(timer);
+      timer = undefined;
+    }
+    function start() {
+      // Never auto-rotate for someone who asked for reduced motion.
+      if (reduce.matches) return;
+      stop();
+      timer = window.setInterval(() => show(index + 1), 7000);
+    }
+
+    prev?.addEventListener('click', () => { show(index - 1); start(); });
+    next?.addEventListener('click', () => { show(index + 1); start(); });
+
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', start);
+    root.addEventListener('focusin', stop);
+    root.addEventListener('focusout', start);
+    reduce.addEventListener('change', () => (reduce.matches ? stop() : start()));
+
+    show(0);
+    start();
+  });
+</script>

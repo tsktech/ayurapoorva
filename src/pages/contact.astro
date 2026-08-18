@@ -1,0 +1,148 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Section from '../components/Section.astro';
+import EnquiryComposer from '../components/EnquiryComposer.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+
+const addressParts = [
+  site.address.line1,
+  site.address.city,
+  site.address.state,
+  site.address.pincode,
+].filter(Boolean);
+---
+
+<PageLayout
+  title="Contact"
+  heading="Get in Touch"
+  description={`Contact Dr. Roopa Rao Ayurvedic Healing & Beauty Care in ${site.address.city}, ${site.address.state}. Call ${site.phone} or message on WhatsApp.`}
+  lead="Message, call, or send an enquiry below. Dr. Rao answers WhatsApp herself."
+>
+  <Section bg="base">
+    <div class="grid gap-12 lg:grid-cols-2 lg:gap-16 items-start">
+      <EnquiryComposer />
+
+      <div class="space-y-10">
+        <div>
+          <h2 class="text-2xl m-0">Clinic details</h2>
+          <ul class="mt-6 list-none m-0 p-0 space-y-6">
+            <li class="flex items-start gap-4">
+              <span class="shrink-0 mt-1 text-secondary"><Icon name="phone" size={22} /></span>
+              <span>
+                <span class="block text-sm uppercase tracking-[0.14em] text-muted-foreground mb-1">Phone</span>
+                <a
+                  href={`tel:${site.phoneHref}`}
+                  class="text-lg text-primary font-semibold no-underline hover:underline"
+                >
+                  {site.phone}
+                </a>
+              </span>
+            </li>
+
+            <li class="flex items-start gap-4">
+              <span class="shrink-0 mt-1 text-secondary"><Icon name="whatsapp" size={22} /></span>
+              <span>
+                <span class="block text-sm uppercase tracking-[0.14em] text-muted-foreground mb-1">WhatsApp</span>
+                <a
+                  href={`https://wa.me/${site.whatsapp}`}
+                  target="_blank" rel="noopener noreferrer"
+                  class="text-lg text-primary font-semibold no-underline hover:underline"
+                >
+                  Message Dr. Rao
+                </a>
+              </span>
+            </li>
+
+            {site.email && (
+              <li class="flex items-start gap-4">
+                <span class="shrink-0 mt-1 text-secondary"><Icon name="mail" size={22} /></span>
+                <span>
+                  <span class="block text-sm uppercase tracking-[0.14em] text-muted-foreground mb-1">Email</span>
+                  <a href={`mailto:${site.email}`} class="text-primary no-underline hover:underline">
+                    {site.email}
+                  </a>
+                </span>
+              </li>
+            )}
+
+            {addressParts.length > 0 && (
+              <li class="flex items-start gap-4">
+                <span class="shrink-0 mt-1 text-secondary"><Icon name="map-pin" size={22} /></span>
+                <span>
+                  <span class="block text-sm uppercase tracking-[0.14em] text-muted-foreground mb-1">Clinic</span>
+                  {addressParts.join(', ')}
+                  <!-- TODO: full street address not yet confirmed. docs/CONTENT-TODO.md section 1 -->
+                </span>
+              </li>
+            )}
+
+            <li class="flex items-start gap-4">
+              <span class="shrink-0 mt-1 text-secondary"><Icon name="clock" size={22} /></span>
+              <span>
+                <span class="block text-sm uppercase tracking-[0.14em] text-muted-foreground mb-1">Opening hours</span>
+                <ul class="list-none m-0 p-0 space-y-1">
+                  {site.hours.map((h) => (
+                    <li>
+                      <span class="font-medium">{h.days}</span>
+                      {' — '}
+                      {h.closed ? 'Closed' : `${h.open} to ${h.close}`}
+                    </li>
+                  ))}
+                </ul>
+                <!-- TODO: hours are placeholder. docs/CONTENT-TODO.md section 1 -->
+              </span>
+            </li>
+
+            {site.social.instagram && (
+              <li class="flex items-start gap-4">
+                <span class="shrink-0 mt-1 text-secondary"><Icon name="instagram" size={22} /></span>
+                <span>
+                  <span class="block text-sm uppercase tracking-[0.14em] text-muted-foreground mb-1">Products</span>
+                  <a
+                    href={site.social.instagram}
+                    target="_blank" rel="noopener noreferrer"
+                    class="text-primary no-underline hover:underline inline-flex items-center gap-1.5"
+                  >
+                    {site.social.instagramHandle}
+                    <Icon name="external" size={14} />
+                  </a>
+                </span>
+              </li>
+            )}
+          </ul>
+        </div>
+
+        {site.map.embedUrl ? (
+          <div class="rounded-xl overflow-hidden border border-border aspect-[4/3]">
+            <iframe
+              src={site.map.embedUrl}
+              title="Map to the clinic"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              class="w-full h-full border-0"
+            ></iframe>
+          </div>
+        ) : (
+          <div class="rounded-xl border border-dashed border-border bg-muted p-8 text-center">
+            <span class="inline-flex text-secondary/60"><Icon name="map-pin" size={32} /></span>
+            <p class="mt-4 mb-0 text-muted-foreground">
+              A map will go here once the clinic address is confirmed. In the
+              meantime, message on WhatsApp and Dr. Rao will send directions.
+            </p>
+          </div>
+        )}
+
+        <div class="bg-band border border-border rounded-xl p-7">
+          <h2 class="text-xl m-0">Not in Kerala?</h2>
+          <p class="mt-3 mb-0 text-muted-foreground leading-relaxed">
+            Ask on WhatsApp whether a phone or video consultation is possible
+            for what you have. Some things can be assessed remotely and some
+            genuinely cannot, and she will tell you which.
+          </p>
+          <!-- TODO: confirm whether online consultations are offered. -->
+        </div>
+      </div>
+    </div>
+  </Section>
+</PageLayout>

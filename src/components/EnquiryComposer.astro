@@ -1,0 +1,147 @@
+---
+/**
+ * EnquiryComposer — the contact "form".
+ *
+ * IT DOES NOT SUBMIT ANYTHING. GitHub Pages has no backend, so a form that
+ * POSTs would silently swallow every enquiry — the worst possible failure for
+ * a lead-generation site. Instead this composes a WhatsApp message from the
+ * visitor's choices and opens it. Nothing is stored, nothing can be lost.
+ *
+ * To upgrade to a real form later: replace buildMessage()/submit with a POST to
+ * a Formspree endpoint and add success/error states. The labels, validation and
+ * markup below already work for that. Keep the WhatsApp button either way — in
+ * this market it converts better than a form.
+ */
+import site from '../data/site.json';
+import Icon from './Icon.astro';
+
+const concerns = [
+  'Skin',
+  'Hair',
+  'Digestion',
+  'Joints and muscles',
+  "Women's health",
+  'Stress and sleep',
+  'Something else',
+];
+---
+
+<form
+  class="bg-card border border-border rounded-xl p-6 md:p-8 shadow-md"
+  data-enquiry
+  novalidate
+>
+  <h2 class="text-2xl m-0">Send an enquiry</h2>
+  <p class="mt-3 mb-0 text-muted-foreground leading-relaxed">
+    Fill this in and it opens WhatsApp with your message ready to send. Nothing
+    is submitted to this website, and nothing is stored here.
+  </p>
+
+  <div class="mt-7 space-y-6">
+    <div>
+      <label for="enq-name" class="block font-semibold mb-2">
+        Your name <span class="text-muted-foreground font-normal">(optional)</span>
+      </label>
+      <input
+        id="enq-name" name="name" type="text" autocomplete="name"
+        class="w-full min-h-[44px] px-4 py-3 rounded-md border border-border bg-background
+               text-base transition-colors duration-200
+               focus-visible:border-primary focus-visible:outline-none
+               focus-visible:shadow-[0_0_0_3px_rgb(15_76_65_/_0.2)]"
+      />
+    </div>
+
+    <div>
+      <label for="enq-concern" class="block font-semibold mb-2">
+        What would you like help with?
+      </label>
+      <select
+        id="enq-concern" name="concern" required
+        class="w-full min-h-[44px] px-4 py-3 rounded-md border border-border bg-background
+               text-base transition-colors duration-200
+               focus-visible:border-primary focus-visible:outline-none
+               focus-visible:shadow-[0_0_0_3px_rgb(15_76_65_/_0.2)]"
+      >
+        <option value="">Please choose one</option>
+        {concerns.map((c) => <option value={c}>{c}</option>)}
+      </select>
+      <p data-error-for="concern" class="mt-2 mb-0 text-sm text-destructive" hidden>
+        Please choose what you would like help with.
+      </p>
+    </div>
+
+    <div>
+      <label for="enq-message" class="block font-semibold mb-2">
+        Anything you want to add <span class="text-muted-foreground font-normal">(optional)</span>
+      </label>
+      <textarea
+        id="enq-message" name="message" rows="4"
+        placeholder="How long has it been going on? Have you tried anything already?"
+        class="w-full px-4 py-3 rounded-md border border-border bg-background text-base
+               leading-relaxed resize-y transition-colors duration-200
+               focus-visible:border-primary focus-visible:outline-none
+               focus-visible:shadow-[0_0_0_3px_rgb(15_76_65_/_0.2)]"
+      ></textarea>
+      <p class="mt-2 mb-0 text-sm text-muted-foreground">
+        Please do not send anything you would not want to put in a normal
+        WhatsApp message.
+      </p>
+    </div>
+  </div>
+
+  <button
+    type="submit"
+    class="mt-8 inline-flex w-full sm:w-auto items-center justify-center gap-2 min-h-[44px]
+           px-6 py-3 rounded-md font-semibold cursor-pointer border-0
+           bg-accent text-on-accent transition-all duration-200
+           hover:shadow-md hover:-translate-y-px"
+  >
+    <Icon name="whatsapp" size={20} />
+    Open WhatsApp with this message
+  </button>
+
+  <p class="mt-4 mb-0 text-sm text-muted-foreground">
+    Would rather call?
+    <a href={`tel:${site.phoneHref}`} class="text-primary font-semibold underline underline-offset-2">
+      {site.phone}
+    </a>
+  </p>
+</form>
+
+<script is:inline define:vars={{ whatsapp: site.whatsapp }}>
+  document.querySelectorAll('[data-enquiry]').forEach((form) => {
+    const err = form.querySelector('[data-error-for="concern"]');
+    const concern = form.querySelector('#enq-concern');
+
+    concern?.addEventListener('change', () => {
+      if (concern.value && err) err.hidden = true;
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      if (!concern || !concern.value) {
+        if (err) err.hidden = false;
+        concern?.focus();
+        return;
+      }
+
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const note = String(data.get('message') || '').trim();
+
+      const lines = [
+        name ? `Hello Dr. Rao, my name is ${name}.` : 'Hello Dr. Rao.',
+        `I would like help with: ${concern.value}.`,
+      ];
+      if (note) lines.push('', note);
+      lines.push('', 'I found you through your website.');
+
+      window.open(
+        `https://wa.me/${whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`,
+        '_blank',
+        'noopener'
+      );
+    });
+  });
+</script>

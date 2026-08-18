@@ -1,0 +1,41 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const posts = await getCollection('journal');
+  return posts
+    .filter((p) => !p.data.draft)
+    .map((post) => ({
+      params: { id: post.id },
+      props: { post },
+    }));
+};
+
+interface Props {
+  post: CollectionEntry<'journal'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const fmt = new Intl.DateTimeFormat('en-IN', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+---
+
+<ArticleLayout
+  title={post.data.title}
+  description={post.data.description}
+  lead={post.data.description}
+  meta={[fmt.format(post.data.date), ...post.data.tags]}
+  backHref="/journal/"
+  backLabel="All notes"
+  ctaHeading="Question about any of this?"
+  ctaMessage={`Hello Dr. Rao, I read "${post.data.title}" on your website and had a question.`}
+>
+  <Content />
+</ArticleLayout>

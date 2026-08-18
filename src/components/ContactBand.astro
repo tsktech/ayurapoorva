@@ -1,0 +1,93 @@
+---
+/**
+ * ContactBand — the closing call to action. Sits after social proof, which is
+ * where the design system puts the primary CTA.
+ * Every detail comes from site.json. Nullable fields hide rather than render blank.
+ */
+import site from '../data/site.json';
+import { url } from '../lib/url';
+import WhatsAppCTA from './WhatsAppCTA.astro';
+import Icon from './Icon.astro';
+
+const addressParts = [
+  site.address.line1,
+  site.address.city,
+  site.address.state,
+  site.address.pincode,
+].filter(Boolean);
+
+const openDays = site.hours.filter((h) => !h.closed);
+---
+
+<div class="grid gap-12 lg:grid-cols-2 lg:gap-16 items-start">
+  <div class="reveal">
+    <h2 class="text-3xl md:text-4xl m-0 text-white">Come and Talk to Her</h2>
+    <p class="mt-5 mb-0 text-lg text-white/80 leading-relaxed max-w-md">
+      The first appointment is a conversation. If you are not sure whether
+      Ayurveda is the right thing for your problem, that is a good question to
+      bring with you.
+    </p>
+
+    <div class="mt-8 flex flex-col sm:flex-row gap-4">
+      <WhatsAppCTA variant="onDark" />
+      <a
+        href={url('/contact/')}
+        class="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded-md
+               font-semibold no-underline cursor-pointer border-2 border-white/50 text-white
+               transition-all duration-200 hover:bg-white/10 hover:border-white"
+      >
+        Clinic details
+        <Icon name="arrow-right" size={18} />
+      </a>
+    </div>
+  </div>
+
+  <ul class="reveal list-none m-0 p-0 space-y-5 text-white/85" data-reveal-index="1">
+    <li class="flex items-start gap-4">
+      <span class="shrink-0 mt-0.5 text-white/70"><Icon name="phone" size={20} /></span>
+      <span>
+        <span class="block text-sm uppercase tracking-[0.14em] text-white/60 mb-1">Phone</span>
+        <a href={`tel:${site.phoneHref}`} class="text-white font-semibold no-underline hover:underline text-lg">
+          {site.phone}
+        </a>
+      </span>
+    </li>
+
+    {addressParts.length > 0 && (
+      <li class="flex items-start gap-4">
+        <span class="shrink-0 mt-0.5 text-white/70"><Icon name="map-pin" size={20} /></span>
+        <span>
+          <span class="block text-sm uppercase tracking-[0.14em] text-white/60 mb-1">Clinic</span>
+          {addressParts.join(', ')}
+        </span>
+      </li>
+    )}
+
+    {openDays.length > 0 && (
+      <li class="flex items-start gap-4">
+        <span class="shrink-0 mt-0.5 text-white/70"><Icon name="clock" size={20} /></span>
+        <span>
+          <span class="block text-sm uppercase tracking-[0.14em] text-white/60 mb-1">Open</span>
+          {openDays.map((h) => (
+            <span class="block">{h.days}, {h.open} to {h.close}</span>
+          ))}
+        </span>
+      </li>
+    )}
+
+    {site.social.instagram && (
+      <li class="flex items-start gap-4">
+        <span class="shrink-0 mt-0.5 text-white/70"><Icon name="instagram" size={20} /></span>
+        <span>
+          <span class="block text-sm uppercase tracking-[0.14em] text-white/60 mb-1">Instagram</span>
+          <a
+            href={site.social.instagram} target="_blank" rel="noopener noreferrer"
+            class="text-white no-underline hover:underline"
+          >
+            {site.social.instagramHandle}
+          </a>
+        </span>
+      </li>
+    )}
+  </ul>
+</div>

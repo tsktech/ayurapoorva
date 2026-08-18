@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import WhatsAppCTA from '../components/WhatsAppCTA.astro';
+import { url } from '../lib/url';
+
+const links = [
+  { label: 'Treatments', href: '/treatments/' },
+  { label: 'About the practice', href: '/about/' },
+  { label: 'Journal', href: '/journal/' },
+  { label: 'Contact', href: '/contact/' },
+];
+---
+
+<BaseLayout
+  title="Page not found"
+  description="That page does not exist on ayurapoorva.com."
+  noindex={true}
+>
+  <div class="container-page py-24 md:py-32 text-center">
+    <span class="inline-flex text-secondary/50"><Icon name="leaf" size={48} /></span>
+
+    <h1 class="mt-6 text-4xl md:text-5xl m-0">This page does not exist</h1>
+
+    <p class="mt-5 mb-0 mx-auto max-w-md text-lg text-muted-foreground leading-relaxed">
+      The link may be old, or there may be a typo in the address.
+    </p>
+
+    <ul class="mt-10 list-none m-0 p-0 flex flex-wrap justify-center gap-3">
+      {links.map((l) => (
+        <li>
+          <a
+            href={url(l.href)}
+            class="inline-flex items-center min-h-[44px] px-5 py-2 rounded-full border-2
+                   border-border text-primary font-medium no-underline
+                   transition-colors duration-200 hover:border-primary"
+          >
+            {l.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-12 flex justify-center">
+      <WhatsAppCTA message="Hello Dr. Rao, I was looking for something on your website and could not find it." />
+    </div>
+  </div>
+</BaseLayout>

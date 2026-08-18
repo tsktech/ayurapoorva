@@ -1,0 +1,44 @@
+---
+/**
+ * ConcernGrid — "What we help with". Icon tiles for the shared concern
+ * taxonomy. Each one links to the treatments index filtered to that concern.
+ *
+ * The taxonomy is shared with the treatments collection, which is what makes
+ * the site feel like one connected thing rather than separate lists.
+ */
+import { url } from '../lib/url';
+import Icon from './Icon.astro';
+
+const concerns = [
+  { key: 'skin', label: 'Skin', icon: 'sparkles', note: 'Dryness, dullness, marks and flare-ups' },
+  { key: 'hair', label: 'Hair', icon: 'droplet', note: 'Hair fall, thinning, flaking scalp' },
+  { key: 'digestion', label: 'Digestion', icon: 'soup', note: 'Bloating, irregularity, low appetite' },
+  { key: 'joints', label: 'Joints & Muscles', icon: 'bone', note: 'Stiffness, aches, weakness' },
+  { key: 'womens-health', label: "Women's Health", icon: 'flower', note: 'Cycle, post-natal and menopause support' },
+  { key: 'stress-sleep', label: 'Stress & Sleep', icon: 'moon', note: 'A mind that will not switch off' },
+] as const;
+---
+
+<ul class="list-none m-0 p-0 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+  {concerns.map((c, i) => (
+    <li class="reveal" data-reveal-index={i}>
+      <a
+        href={url(`/treatments/?concern=${c.key}`)}
+        class="group flex h-full items-start gap-4 no-underline bg-card border border-border
+               rounded-lg p-5 shadow-sm transition-all duration-200 ease-[var(--ease)]
+               hover:shadow-md hover:-translate-y-0.5 hover:border-secondary/40"
+      >
+        <span
+          class="shrink-0 grid place-items-center w-12 h-12 rounded-full bg-band text-primary
+                 transition-colors duration-200 group-hover:bg-primary group-hover:text-on-primary"
+        >
+          <Icon name={c.icon} size={24} />
+        </span>
+        <span class="flex flex-col">
+          <span class="font-heading text-lg text-primary leading-snug">{c.label}</span>
+          <span class="mt-1 text-[0.9rem] text-muted-foreground leading-relaxed">{c.note}</span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>
