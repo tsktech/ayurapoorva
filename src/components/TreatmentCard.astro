@@ -6,6 +6,7 @@
  * it is keyboard reachable. The ::after trick expands the hit area to the card
  * without making a div pretend to be a link.
  */
+import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { url } from '../lib/url';
 import { CONCERN_LABELS } from '../content.config';
@@ -17,16 +18,28 @@ interface Props {
 }
 
 const { treatment, index = 0 } = Astro.props;
-const { title, summary, concerns, duration, goodFor } = treatment.data;
+const { title, summary, concerns, duration, goodFor, image, imageAlt } = treatment.data;
 ---
 
 <article
   class="reveal group relative flex flex-col h-full bg-card border border-border rounded-lg
-         p-6 shadow-md transition-all duration-200 ease-[var(--ease)]
+         overflow-hidden shadow-md transition-all duration-200 ease-[var(--ease)]
          hover:shadow-lg hover:-translate-y-0.5 focus-within:shadow-lg"
   data-reveal-index={index}
   data-concerns={concerns.join(' ')}
 >
+  {image && (
+    <Image
+      src={image}
+      alt={imageAlt ?? ''}
+      widths={[400, 700]}
+      sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
+      loading="lazy"
+      class="w-full aspect-[16/10] object-cover"
+    />
+  )}
+
+  <div class="flex flex-col flex-1 p-6">
   <div class="flex items-start justify-between gap-3">
     <h3 class="text-xl m-0">
       <a
@@ -45,7 +58,7 @@ const { title, summary, concerns, duration, goodFor } = treatment.data;
 
   <p class="mt-3 mb-0 text-muted-foreground leading-relaxed">{summary}</p>
 
-  <ul class="mt-5 mb-0 list-none p-0 space-y-2 text-[0.95rem]">
+  <ul class="mt-5 mb-0 list-none p-0 space-y-2 text-[0.95rem] flex-1">
     {goodFor.slice(0, 3).map((item) => (
       <li class="flex items-start gap-2.5">
         <span class="mt-0.5 shrink-0 text-secondary"><Icon name="check" size={16} /></span>
@@ -66,5 +79,6 @@ const { title, summary, concerns, duration, goodFor } = treatment.data;
         </span>
       ))}
     </span>
+  </div>
   </div>
 </article>

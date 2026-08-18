@@ -68,9 +68,30 @@ repo** rather than hotlinked, so the site never depends on someone else's host.
 Log each one here when it is added, so real photos can replace them later
 without anyone wondering where the placeholder came from.
 
-| File | Source | Licence | Replace with |
+All nine live in `src/assets/photos/` (not here), because they are processed by
+`astro:assets`. Downloaded 2026-08-18 under the **Unsplash Licence** — free for
+commercial use, no attribution required. Credit is recorded anyway so the
+originals can be traced.
+
+| File | Photographer | Source | Used on |
 |---|---|---|---|
-| _(none yet — phase 3)_ | | | |
+| `pouring-oil-mortar.jpg` | Katherine Hanlon | [unsplash mod2s3-qFOc](https://unsplash.com/photos/mod2s3-qFOc) | Homepage hero |
+| `grinding-mortar-pestle.jpg` | Katherine Hanlon | [unsplash bd_fCZhy_W8](https://unsplash.com/photos/bd_fCZhy_W8) | Ayurvedic Consultation |
+| `amber-oil-bottle.jpg` | Christin Hume | [unsplash 0MoF-Fe0w0A](https://unsplash.com/photos/0MoF-Fe0w0A) | Abhyanga |
+| `herbal-bowls-table.jpg` | Agnieszka Stankiewicz | [unsplash obMdrL5pFWI](https://unsplash.com/photos/obMdrL5pFWI) | Shirodhara |
+| `green-leaf.jpg` | Bankim Desai | [unsplash 8N1eixz3M7c](https://unsplash.com/photos/8N1eixz3M7c) | Takradhara |
+| `herb-bowls-assorted.jpg` | Chelsea Shapouri | [unsplash kEF2XCBE4TY](https://unsplash.com/photos/kEF2XCBE4TY) | Njavara Kizhi |
+| `arm-green-leaves.jpg` | Annie Spratt | [unsplash JLpDkdcuceI](https://unsplash.com/photos/JLpDkdcuceI) | Hair Care Programme |
+| `herbal-powder-bowl.jpg` | Nathan Dumlao | [unsplash zp72-rffT9g](https://unsplash.com/photos/zp72-rffT9g) | Mukha Lepam |
+| `spice-powders-spoons.jpg` | Calum Lewis | [unsplash vA1L1jRTM70](https://unsplash.com/photos/vA1L1jRTM70) | Herbal Products band |
+
+**Every one of these is a placeholder.** None of them shows Dr. Rao, her
+clinic, or her actual products. They are chosen to be honest about that: no
+photo implies a person, a room, or a product that does not exist. Replace them
+as real photography arrives, and delete the row when you do.
+
+The Dr. Rao portrait on the About page is deliberately **not** a stock photo of
+a stranger — it is an inline SVG placeholder marked "Photograph to come".
 
 ---
 

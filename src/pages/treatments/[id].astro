@@ -7,6 +7,7 @@
  * and not [slug].astro.
  */
 import type { GetStaticPaths } from 'astro';
+import { Image } from 'astro:assets';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import { CONCERN_LABELS } from '../../content.config';
@@ -26,7 +27,7 @@ interface Props {
 }
 
 const { treatment } = Astro.props;
-const { title, summary, duration, concerns, goodFor } = treatment.data;
+const { title, summary, duration, concerns, goodFor, image, imageAlt } = treatment.data;
 const { Content } = await render(treatment);
 
 const meta = [duration, concerns.map((c) => CONCERN_LABELS[c]).join(', ')];
@@ -42,6 +43,17 @@ const meta = [duration, concerns.map((c) => CONCERN_LABELS[c]).join(', ')];
   ctaHeading={`Is ${title} right for you?`}
   ctaMessage={`Hello Dr. Rao, I read about ${title} on your website and would like to know if it suits my problem.`}
 >
+  {image && (
+    <Image
+      src={image}
+      alt={imageAlt ?? ''}
+      widths={[600, 900, 1200]}
+      sizes="(min-width: 768px) 68ch, 100vw"
+      loading="eager"
+      class="w-full aspect-[16/9] object-cover rounded-xl shadow-md mb-10"
+    />
+  )}
+
   <Content />
 
   <h2>Good for</h2>

@@ -7,6 +7,8 @@ goodFor:
   - Aching or weak joints
   - Muscle weakness after illness or a long spell of inactivity
   - Stiffness that has not settled with oil alone
+image: ../../assets/photos/herb-bowls-assorted.jpg
+imageAlt: Bowls of grains, herbs and spices laid out on a table
 order: 50
 draft: false
 ---

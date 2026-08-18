@@ -54,15 +54,16 @@
   --text-6xl: 3.75rem;     --text-6xl--line-height: 1.05;
 
   /* --- Spacing -----------------------------------------------------------
-     Density 3/10 — spacious. This site should breathe.
-     Tailwind's numeric scale (p-4, gap-8) still works alongside these names. */
-  --spacing-xs: 0.25rem;   /*  4px */
-  --spacing-sm: 0.5rem;    /*  8px */
-  --spacing-md: 1.5rem;    /* 24px */
-  --spacing-lg: 2rem;      /* 32px */
-  --spacing-xl: 3rem;      /* 48px */
-  --spacing-2xl: 4rem;     /* 64px */
-  --spacing-3xl: 6rem;     /* 96px */
+     Density 3/10 — spacious.
+
+     DO NOT add named `--spacing-xs/sm/md/lg/xl` keys here. Tailwind resolves
+     `max-w-*`, `w-*` and `h-*` against the spacing namespace when a matching
+     t-shirt key exists, so `--spacing-xl: 3rem` silently rewrote `max-w-xl`
+     from 36rem to 3rem and collapsed every prose column to 48px wide.
+     Verified by grepping the built CSS, not assumed.
+
+     Use Tailwind's numeric scale in markup (p-6, gap-8, py-24). The named
+     values below live under :root for hand-written CSS only. */
 
   /* --- Shape -------------------------------------------------------------
      These deliberately override Tailwind's defaults for radius and shadow. */
@@ -79,8 +80,19 @@
   --ease-brand: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Values Tailwind has no namespace for. Used as plain var() in CSS. */
+/* Values kept out of @theme on purpose — either Tailwind has no namespace for
+   them, or putting them in one would collide with a built-in scale. Used as
+   plain var() in hand-written CSS. */
 :root {
+  /* spacing scale, density 3/10 (spacious) */
+  --space-xs: 0.25rem;   /*  4px */
+  --space-sm: 0.5rem;    /*  8px */
+  --space-md: 1.5rem;    /* 24px */
+  --space-lg: 2rem;      /* 32px */
+  --space-xl: 3rem;      /* 48px */
+  --space-2xl: 4rem;     /* 64px */
+  --space-3xl: 6rem;     /* 96px */
+
   --dur-fast: 150ms;
   --dur-base: 200ms;
   --dur-slow: 300ms;

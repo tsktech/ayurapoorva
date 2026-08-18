@@ -7,6 +7,8 @@ goodFor:
   - A mind that will not switch off
   - Trouble falling asleep
   - Tension headaches
+image: ../../assets/photos/herbal-bowls-table.jpg
+imageAlt: Small bowls of herbal preparations arranged on a wooden table
 order: 30
 draft: false
 ---

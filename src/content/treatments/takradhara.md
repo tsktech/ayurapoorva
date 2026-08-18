@@ -7,6 +7,8 @@ goodFor:
   - Heat and irritation in the skin
   - Burning sensations and restlessness
   - Sleep that breaks in the early hours
+image: ../../assets/photos/green-leaf.jpg
+imageAlt: A broad green leaf lit by soft daylight
 order: 40
 draft: false
 ---

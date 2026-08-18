@@ -7,6 +7,8 @@ goodFor:
   - Dull or tired-looking skin
   - Uneven tone and marks left after breakouts
   - Dryness that ordinary creams do not settle
+image: ../../assets/photos/herbal-powder-bowl.jpg
+imageAlt: A bowl of finely ground herbal powder, as used for a face pack
 order: 70
 draft: false
 ---

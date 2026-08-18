@@ -7,6 +7,8 @@ goodFor:
   - Hair falling out more than it used to
   - A dry or flaking scalp
   - Hair that has thinned after illness or childbirth
+image: ../../assets/photos/arm-green-leaves.jpg
+imageAlt: A forearm resting against fresh green leaves
 order: 60
 draft: false
 ---

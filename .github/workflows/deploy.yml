@@ -1,0 +1,70 @@
+name: Deploy to GitHub Pages
+
+# Publishes the site on every push to main.
+#
+# IMPORTANT — one-time setup in the repo before this works:
+#   Settings -> Pages -> Build and deployment -> Source: "GitHub Actions"
+#
+# This publishes to the PREVIEW URL: https://tsktech.github.io/ayurapoorva/
+# It does not touch the live ayurapoorva.com domain, which still runs the old
+# WordPress site. Going live is a separate, deliberate step — the checklist is
+# in CLAUDE.md under "Deploy".
+
+on:
+  push:
+    branches: [main]
+  # Lets you publish by hand from the Actions tab.
+  workflow_dispatch:
+
+# Least privilege: read the repo, write only to Pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never let two deploys race. Finish the one in flight, queue the next.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # `npm ci` installs exactly what package-lock.json pins, so a deploy
+      # cannot silently pick up a different version than the one tested here.
+      - name: Install dependencies
+        run: npm ci
+
+      # Runs `astro check && astro build`. A type error fails the deploy
+      # rather than publishing a broken page.
+      - name: Build
+        run: npm run build
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

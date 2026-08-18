@@ -7,6 +7,8 @@ goodFor:
   - Stiffness and everyday aches
   - Poor sleep and a restless mind
   - Dry skin, especially in cooler months
+image: ../../assets/photos/amber-oil-bottle.jpg
+imageAlt: An amber glass bottle of herbal oil held in one hand
 order: 20
 draft: false
 ---

@@ -10,8 +10,10 @@
  * Interest routes to Instagram and WhatsApp, which is where orders actually
  * happen today.
  */
+import { Image } from 'astro:assets';
 import site from '../data/site.json';
 import Icon from './Icon.astro';
+import productPhoto from '../assets/photos/spice-powders-spoons.jpg';
 
 const categories = [
   { label: 'Soaps', icon: 'leaf' },
@@ -68,20 +70,29 @@ const orderMessage =
     </div>
   </div>
 
-  <ul class="reveal list-none m-0 p-0 grid grid-cols-2 gap-4" data-reveal-index="1">
-    {categories.map((c) => (
-      <li
-        class="flex flex-col items-center justify-center gap-3 aspect-square rounded-xl
-               bg-card border border-border shadow-sm p-4 text-center"
-      >
-        <span class="grid place-items-center w-14 h-14 rounded-full bg-band text-primary">
-          <Icon name={c.icon} size={26} />
-        </span>
-        <span class="font-heading text-lg text-primary">{c.label}</span>
-      </li>
-    ))}
-  </ul>
+  <div class="reveal" data-reveal-index="1">
+    <Image
+      src={productPhoto}
+      alt="Spoons holding different coloured herbal and spice powders on a dark surface"
+      widths={[480, 800, 1000]}
+      sizes="(min-width: 1024px) 45vw, 100vw"
+      loading="lazy"
+      class="w-full aspect-[5/4] object-cover rounded-xl shadow-lg"
+    />
+
+    <ul class="mt-5 list-none m-0 p-0 grid grid-cols-2 sm:grid-cols-4 gap-3">
+      {categories.map((c) => (
+        <li
+          class="flex flex-col items-center justify-center gap-2 py-4 rounded-lg
+                 bg-card border border-border shadow-sm text-center"
+        >
+          <span class="text-primary"><Icon name={c.icon} size={22} /></span>
+          <span class="text-sm font-medium text-primary">{c.label}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
 </div>
 
-<!-- TODO: replace the icon tiles with real product photographs once available.
-     See docs/CONTENT-TODO.md section 4. -->
+<!-- TODO: this is a stock photograph standing in for her actual products.
+     Replace with real product photos once available. docs/CONTENT-TODO.md section 4. -->

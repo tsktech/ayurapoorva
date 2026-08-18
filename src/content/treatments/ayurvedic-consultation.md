@@ -7,6 +7,8 @@ goodFor:
   - A first visit, whatever the complaint
   - Long-standing problems that have not settled
   - Anyone unsure which treatment they need
+image: ../../assets/photos/grinding-mortar-pestle.jpg
+imageAlt: Hands grinding herbs with a stone mortar and pestle
 order: 10
 draft: false
 ---

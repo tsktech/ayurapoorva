@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
+import sitemap from '@astrojs/sitemap';
 import { rm } from 'node:fs/promises';
 
 /**
@@ -47,7 +48,11 @@ export default defineConfig({
   site: 'https://tsktech.github.io',
   base: '/ayurapoorva',
   trailingSlash: 'always',
-  integrations: [stripInternalDocs()],
+  integrations: [
+    // 404 is noindex, so keep it out of the sitemap too.
+    sitemap({ filter: (page) => !page.includes('/404') }),
+    stripInternalDocs(),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },
