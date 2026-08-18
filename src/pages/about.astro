@@ -53,7 +53,7 @@ const firstVisit = [
     title="What Your First Visit Looks Like"
     lead="No treatment is booked before the consultation. There is a reason for that."
   >
-    <ol class="list-none m-0 p-0 mx-auto max-w-2xl space-y-6 counter-reset">
+    <ol class="list-none m-0 p-0 mx-auto max-w-2xl space-y-6">
       {firstVisit.map((step, i) => (
         <li class="reveal flex items-start gap-5" data-reveal-index={i}>
           <span
@@ -90,7 +90,7 @@ const firstVisit = [
     </ul>
 
     <p class="mt-10 mx-auto max-w-2xl text-center text-muted-foreground leading-relaxed">
-      Everyone has all three. What differs is the proportion, and that is your
+      Everyone has all three. What differs is the proportion, and that is your{' '}
       <em>prakriti</em> — your constitution. It is why two people with the same
       complaint can need opposite treatments, and why an Ayurvedic consultation
       spends so long on questions that seem unrelated.

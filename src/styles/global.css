@@ -184,21 +184,28 @@ p, li {
   max-width: var(--container-prose);
 }
 
-/* Scroll reveal. Elements start hidden and are revealed by an
-   IntersectionObserver adding .is-visible. If JS never runs, the
-   `no-js` fallback below keeps everything visible. */
+/* Scroll reveal.
+
+   IMPORTANT: `.reveal` on its own does NOT hide anything. Content is visible
+   by default and only becomes hidden once `.reveal-armed` is set on <html> by
+   the inline head script — which is also the script that sets up the observer
+   that reveals it again.
+
+   This ordering is deliberate. A plain `.reveal { opacity: 0 }` means any
+   failure in the reveal JS leaves the page blank, and most visitors here are
+   on cheap Android phones over mobile data. Arming from the same code path
+   that does the revealing means a script that never runs also never hides.
+   BaseLayout adds a timeout failsafe on top of that. */
 .reveal {
-  opacity: 0;
-  transform: translateY(16px);
   transition:
     opacity var(--dur-reveal) var(--ease),
     transform var(--dur-reveal) var(--ease);
 }
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
+html.reveal-armed .reveal {
+  opacity: 0;
+  transform: translateY(16px);
 }
-html.no-js .reveal {
+html.reveal-armed .reveal.is-visible {
   opacity: 1;
   transform: none;
 }
@@ -218,7 +225,7 @@ html.no-js .reveal {
     scroll-behavior: auto !important;
   }
 
-  .reveal {
+  html.reveal-armed .reveal {
     opacity: 1 !important;
     transform: none !important;
   }

@@ -36,9 +36,22 @@ const { title, description, image, noindex = false } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <Seo title={title} description={description} image={image} noindex={noindex} />
     <script is:inline>
-      // Remove the no-js class immediately so the reveal animation can run.
-      // If scripting is off, .no-js stays and everything renders visible.
-      document.documentElement.classList.remove('no-js');
+      // Arm the scroll-reveal before first paint, so there is no flash of
+      // content appearing and then hiding.
+      //
+      // Content is VISIBLE unless `reveal-armed` is set (see global.css), and
+      // it is only set here, right next to the observer that undoes it. Anyone
+      // who asked for reduced motion is never armed at all — they get the
+      // finished page with no animation and no dependency on the observer.
+      (function () {
+        var d = document.documentElement;
+        d.classList.remove('no-js');
+        var reduce =
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduce && 'IntersectionObserver' in window) {
+          d.classList.add('reveal-armed');
+        }
+      })();
     </script>
   </head>
 
@@ -52,27 +65,35 @@ const { title, description, image, noindex = false } = Astro.props;
 
     <script>
       // Scroll reveal. Adds .is-visible once an element enters the viewport.
-      // Skipped entirely when the visitor asked for reduced motion.
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      //
+      // The page is only hidden if the inline head script armed it, so if this
+      // module never loads nothing was hidden in the first place. The timeout
+      // below is the second net: whatever happens, everything is visible within
+      // 2.5s of load. On a brochure site for a medical practice, a missed
+      // animation is nothing and a blank page is everything.
       const items = document.querySelectorAll<HTMLElement>('.reveal');
+      const showAll = () => items.forEach((el) => el.classList.add('is-visible'));
 
-      if (reduce || !('IntersectionObserver' in window)) {
-        items.forEach((el) => el.classList.add('is-visible'));
+      if (!document.documentElement.classList.contains('reveal-armed')) {
+        showAll();
       } else {
         const io = new IntersectionObserver(
           (entries) => {
-            entries.forEach((entry, i) => {
+            entries.forEach((entry) => {
               if (!entry.isIntersecting) return;
               const el = entry.target as HTMLElement;
-              // Stagger items that share a parent, for a gentle wave.
-              const delay = Number(el.dataset.revealIndex ?? i) * 60;
+              // Stagger items within a group for a gentle wave. Capped so a
+              // long list never leaves its tail waiting.
+              const delay = Math.min(Number(el.dataset.revealIndex ?? 0), 6) * 60;
               window.setTimeout(() => el.classList.add('is-visible'), delay);
               io.unobserve(el);
             });
           },
-          { rootMargin: '0px 0px -10% 0px', threshold: 0.1 }
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
         );
         items.forEach((el) => io.observe(el));
+
+        window.setTimeout(showAll, 2500);
       }
     </script>
   </body>

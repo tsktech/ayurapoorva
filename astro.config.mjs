@@ -49,8 +49,14 @@ export default defineConfig({
   base: '/ayurapoorva',
   trailingSlash: 'always',
   integrations: [
-    // 404 is noindex, so keep it out of the sitemap too.
-    sitemap({ filter: (page) => !page.includes('/404') }),
+    // Exclude anything that must not be advertised to search engines.
+    // /CLAUDE/ matters: @astrojs/sitemap runs its astro:build:done hook BEFORE
+    // stripInternalDocs() deletes that directory, so without this filter the
+    // sitemap lists a URL that 404s and points Google at the internal docs.
+    // Filtering here is safer than depending on integration order.
+    sitemap({
+      filter: (page) => !page.includes('/404') && !page.includes('/CLAUDE'),
+    }),
     stripInternalDocs(),
   ],
   vite: {

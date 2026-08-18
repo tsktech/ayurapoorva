@@ -112,8 +112,12 @@ base: '/ayurapoorva',
 1. Change to `site: 'https://ayurapoorva.com'`
 2. **Delete the `base` line entirely.** Do not set it to `'/'`.
 3. Create `public/CNAME` containing exactly one line: `ayurapoorva.com`
-4. Point the domain's DNS at GitHub Pages
-5. Run `npm run build && npm run preview` and click through every page before pushing
+4. **Update the `Sitemap:` line in `public/robots.txt`** — it hardcodes the preview URL and will point Google at the wrong host otherwise
+5. Update the `Sitemap:` URL check: `grep Sitemap public/robots.txt`
+6. Point the domain's DNS at GitHub Pages
+7. Run `npm run build && npm run preview`, then click through every page
+8. Confirm no stale preview URLs remain: `grep -r "tsktech.github.io" src public astro.config.mjs`
+9. Work through `docs/CONTENT-TODO.md` — nothing unresolved should go live
 
 **Rule for all internal links:** never hardcode a path starting with `/`.
 Use Astro's base-aware helpers so the same code works on both targets.
