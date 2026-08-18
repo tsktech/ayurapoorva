@@ -21,7 +21,7 @@ pages. And so each page file stays short enough to read in one screen.
 | `TreatmentFilter.astro` | Client-side concern filter on the treatments index. |
 | `DoctorBio.astro` | Practitioner block — portrait, name, credentials, bio. |
 | `TestimonialCarousel.astro` | Quotes. Prev/next buttons, pauses on hover and focus, off under reduced motion. Renders nothing if there are no consented testimonials. |
-| `ProductsBand.astro` | Sends product interest to the Instagram shop. Not a catalogue. |
+| `ProductsBand.astro` | Homepage section for her herbal products. Sends interest to the Instagram shop. Not a catalogue. |
 | `WhatsAppCTA.astro` | The primary call-to-action button. Takes an optional prefilled message. |
 | `EnquiryComposer.astro` | The contact "form". Builds a WhatsApp deep link. See below. |
 | `Icon.astro` | Renders a Lucide SVG by name. |

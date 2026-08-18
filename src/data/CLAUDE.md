@@ -46,6 +46,8 @@ If you find yourself typing `+91` anywhere outside this folder, stop.
   ],
 
   "social": {
+    // Confirmed 2026-08-18: the Instagram shop is Dr. Roopa Rao's own business,
+    // not a third party. It is her product channel, so it gets a homepage band.
     "instagram": "https://www.instagram.com/ayurapoorvasherbal/",
     "facebook":  null,
     "youtube":   null

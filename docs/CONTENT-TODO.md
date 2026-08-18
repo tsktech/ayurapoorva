@@ -58,7 +58,7 @@ are plausible, not confirmed.
 
 ## 4. Products and Instagram
 
-- [ ] **Is `@ayurapoorvasherbal` her business, or a relative's?** This decides whether the products band is a homepage section or a small footer link.
+- [x] **Is `@ayurapoorvasherbal` her business, or a relative's?** — **Hers.** Confirmed 2026-08-18. So the products band is a full homepage section, and products are written as part of the practice, not as a third party.
 - [ ] Product categories to feature (Instagram mentions soaps, face wash, gel, face packs, wax powder)
 - [ ] How do people actually buy — WhatsApp order? Instagram DM? In person?
 - [ ] Product photos

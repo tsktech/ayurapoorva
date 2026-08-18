@@ -356,7 +356,7 @@ mutually exclusive:
 
 | Target | Config | Notes |
 |---|---|---|
-| **v1: GitHub project page** | `site: 'https://<user>.github.io'`, `base: '/ayurapoorva'` | Preview URL. No risk to the live domain. |
+| **v1: GitHub project page** | `site: 'https://tsktech.github.io'`, `base: '/ayurapoorva'` | Preview lands at `https://tsktech.github.io/ayurapoorva/`. No risk to the live domain. |
 | **v2: custom domain** | `site: 'https://ayurapoorva.com'`, **no** `base`, plus `public/CNAME` | Flip when Dr. Roopa Rao approves. |
 
 Getting this wrong makes every image and stylesheet 404 after deploy, which
@@ -457,7 +457,7 @@ Not blocking phases 1–5. Needed before go-live.
 1. Dr. Roopa Rao's actual qualifications, registration, and years in practice.
 2. The clinic's real address and opening hours (Kasargod, Kerala — to confirm).
 3. Which WhatsApp number receives enquiries — is `+91 98958 41747` the right one?
-4. Confirm the relationship between the practice and the `@ayurapoorvasherbal` Instagram shop — same business, or a family/associated business? This changes how prominently the products band features.
+4. ~~Confirm the relationship between the practice and the `@ayurapoorvasherbal` Instagram shop.~~ **Resolved 2026-08-18: it is Dr. Roopa Rao's own business.** The herbal products band is therefore a full homepage section (§4.1 item 6), not a footer link, and the products are presented as part of the same practice rather than as a third party.
 5. Which treatments are actually offered, and are any of them regulated in a way that limits how they can be described online?
 6. Does she want the Journal at all, or is Instagram her only publishing channel?
 7. Photography — can we get real photos of her, the clinic, and the products?

@@ -99,10 +99,11 @@ npm run preview    # check the production build before pushing
 **mutually exclusive**. Getting this wrong makes every image and stylesheet 404
 after publishing, which looks like a broken build.
 
-**Now (preview URL):**
+**Now (preview URL)** — GitHub account is `tsktech`, repo will be `ayurapoorva`,
+so the live preview lands at `https://tsktech.github.io/ayurapoorva/`:
 
 ```js
-site: 'https://<github-username>.github.io',
+site: 'https://tsktech.github.io',
 base: '/ayurapoorva',
 ```
 
