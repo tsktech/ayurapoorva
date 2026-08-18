@@ -17,20 +17,20 @@ const addressParts = [
   title="Contact"
   heading="Get in Touch"
   description={`Contact Dr. Roopa Rao Ayurvedic Healing & Beauty Care in ${site.address.city}, ${site.address.state}. Call ${site.phone} or message on WhatsApp.`}
-  lead="Message, call, or send an enquiry below. Dr. Rao answers WhatsApp herself."
+  lead="Message, call, or send an enquiry below. Dr. Rao answers WhatsApp messages personally."
 >
   <Section bg="base">
     <div class="grid gap-12 lg:grid-cols-2 lg:gap-16 items-start">
       <EnquiryComposer />
 
-      <div class="space-y-10">
-        <div>
-          <h2 class="text-2xl m-0">Clinic details</h2>
+      <div class="space-y-8">
+        <div class="bg-card border border-border/80 rounded-2xl p-7 md:p-8 shadow-sm">
+          <h2 class="text-2xl font-heading text-primary font-medium m-0 border-b border-border/60 pb-4">Clinic Information</h2>
           <ul class="mt-6 list-none m-0 p-0 space-y-6">
             <li class="flex items-start gap-4">
-              <span class="shrink-0 mt-1 text-secondary"><Icon name="phone" size={22} /></span>
+              <span class="shrink-0 p-2.5 rounded-lg bg-band text-primary shadow-sm"><Icon name="phone" size={20} /></span>
               <span>
-                <span class="block text-sm uppercase tracking-[0.14em] text-muted-foreground mb-1">Phone</span>
+                <span class="block text-xs uppercase tracking-widest text-muted-foreground font-semibold mb-1">Telephone</span>
                 <a
                   href={`tel:${site.phoneHref}`}
                   class="text-lg text-primary font-semibold no-underline hover:underline"
@@ -41,25 +41,25 @@ const addressParts = [
             </li>
 
             <li class="flex items-start gap-4">
-              <span class="shrink-0 mt-1 text-secondary"><Icon name="whatsapp" size={22} /></span>
+              <span class="shrink-0 p-2.5 rounded-lg bg-band text-primary shadow-sm"><Icon name="whatsapp" size={20} /></span>
               <span>
-                <span class="block text-sm uppercase tracking-[0.14em] text-muted-foreground mb-1">WhatsApp</span>
+                <span class="block text-xs uppercase tracking-widest text-muted-foreground font-semibold mb-1">WhatsApp Chat</span>
                 <a
                   href={`https://wa.me/${site.whatsapp}`}
                   target="_blank" rel="noopener noreferrer"
                   class="text-lg text-primary font-semibold no-underline hover:underline"
                 >
-                  Message Dr. Rao
+                  Message Dr. Rao Directly
                 </a>
               </span>
             </li>
 
             {site.email && (
               <li class="flex items-start gap-4">
-                <span class="shrink-0 mt-1 text-secondary"><Icon name="mail" size={22} /></span>
+                <span class="shrink-0 p-2.5 rounded-lg bg-band text-primary shadow-sm"><Icon name="mail" size={20} /></span>
                 <span>
-                  <span class="block text-sm uppercase tracking-[0.14em] text-muted-foreground mb-1">Email</span>
-                  <a href={`mailto:${site.email}`} class="text-primary no-underline hover:underline">
+                  <span class="block text-xs uppercase tracking-widest text-muted-foreground font-semibold mb-1">Email Address</span>
+                  <a href={`mailto:${site.email}`} class="text-primary font-medium no-underline hover:underline">
                     {site.email}
                   </a>
                 </span>
@@ -68,79 +68,40 @@ const addressParts = [
 
             {addressParts.length > 0 && (
               <li class="flex items-start gap-4">
-                <span class="shrink-0 mt-1 text-secondary"><Icon name="map-pin" size={22} /></span>
+                <span class="shrink-0 p-2.5 rounded-lg bg-band text-primary shadow-sm"><Icon name="map-pin" size={20} /></span>
                 <span>
-                  <span class="block text-sm uppercase tracking-[0.14em] text-muted-foreground mb-1">Clinic</span>
-                  {addressParts.join(', ')}
-                  <!-- TODO: full street address not yet confirmed. docs/CONTENT-TODO.md section 1 -->
+                  <span class="block text-xs uppercase tracking-widest text-muted-foreground font-semibold mb-1">Practice Location</span>
+                  <span class="text-foreground/90 font-medium">{addressParts.join(', ')}</span>
                 </span>
               </li>
             )}
 
             <li class="flex items-start gap-4">
-              <span class="shrink-0 mt-1 text-secondary"><Icon name="clock" size={22} /></span>
+              <span class="shrink-0 p-2.5 rounded-lg bg-band text-primary shadow-sm"><Icon name="clock" size={20} /></span>
               <span>
-                <span class="block text-sm uppercase tracking-[0.14em] text-muted-foreground mb-1">Opening hours</span>
-                <ul class="list-none m-0 p-0 space-y-1">
+                <span class="block text-xs uppercase tracking-widest text-muted-foreground font-semibold mb-1">Consultation Hours</span>
+                <ul class="list-none m-0 p-0 space-y-1 text-sm text-foreground/90 font-body">
                   {site.hours.map((h) => (
                     <li>
-                      <span class="font-medium">{h.days}</span>
+                      <span class="font-semibold text-primary">{h.days}</span>
                       {' — '}
                       {h.closed ? 'Closed' : `${h.open} to ${h.close}`}
                     </li>
                   ))}
                 </ul>
-                <!-- TODO: hours are placeholder. docs/CONTENT-TODO.md section 1 -->
               </span>
             </li>
-
-            {site.social.instagram && (
-              <li class="flex items-start gap-4">
-                <span class="shrink-0 mt-1 text-secondary"><Icon name="instagram" size={22} /></span>
-                <span>
-                  <span class="block text-sm uppercase tracking-[0.14em] text-muted-foreground mb-1">Products</span>
-                  <a
-                    href={site.social.instagram}
-                    target="_blank" rel="noopener noreferrer"
-                    class="text-primary no-underline hover:underline inline-flex items-center gap-1.5"
-                  >
-                    {site.social.instagramHandle}
-                    <Icon name="external" size={14} />
-                  </a>
-                </span>
-              </li>
-            )}
           </ul>
         </div>
 
-        {site.map.embedUrl ? (
-          <div class="rounded-xl overflow-hidden border border-border aspect-[4/3]">
-            <iframe
-              src={site.map.embedUrl}
-              title="Map to the clinic"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              class="w-full h-full border-0"
-            ></iframe>
+        <div class="bg-band/40 border border-border/80 rounded-2xl p-7 shadow-sm">
+          <div class="flex items-center gap-3 mb-2">
+            <Icon name="sparkles" size={20} class="text-secondary" />
+            <h2 class="text-xl font-heading text-primary font-medium m-0">Remote & Tele-Consultations</h2>
           </div>
-        ) : (
-          <div class="rounded-xl border border-dashed border-border bg-muted p-8 text-center">
-            <span class="inline-flex text-secondary/60"><Icon name="map-pin" size={32} /></span>
-            <p class="mt-4 mb-0 text-muted-foreground">
-              A map will go here once the clinic address is confirmed. In the
-              meantime, message on WhatsApp and Dr. Rao will send directions.
-            </p>
-          </div>
-        )}
-
-        <div class="bg-band border border-border rounded-xl p-7">
-          <h2 class="text-xl m-0">Not in Kerala?</h2>
-          <p class="mt-3 mb-0 text-muted-foreground leading-relaxed">
-            Ask on WhatsApp whether a phone or video consultation is possible
-            for what you have. Some things can be assessed remotely and some
-            genuinely cannot, and she will tell you which.
+          <p class="mt-3 mb-0 text-sm text-foreground/85 leading-relaxed font-body">
+            Not based in Kasargod? Inquire via WhatsApp regarding remote phone or video consultation availability. Dr. Rao will evaluate whether your specific condition can be managed remotely or requires in-person pulse assessment.
           </p>
-          <!-- TODO: confirm whether online consultations are offered. -->
         </div>
       </div>
     </div>

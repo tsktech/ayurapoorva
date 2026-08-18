@@ -1,8 +1,6 @@
 ---
 /**
- * Treatments index. Client-side filter by concern over a static list —
- * no framework, no fetch, and every treatment is in the HTML for search
- * engines and for anyone with JavaScript off.
+ * Treatments index. Client-side filter by concern over a static list.
  */
 import { getCollection } from 'astro:content';
 import PageLayout from '../../layouts/PageLayout.astro';
@@ -15,37 +13,37 @@ const treatments = (await getCollection('treatments'))
   .filter((t) => !t.data.draft)
   .sort((a, b) => a.data.order - b.data.order);
 
-// Only offer a filter for concerns that actually have a treatment behind them.
 const used = CONCERNS.filter((c) => treatments.some((t) => t.data.concerns.includes(c)));
 ---
 
 <PageLayout
   title="Treatments"
+  heading="Therapies & Treatments"
   description="Kerala Ayurvedic treatments offered by Dr. Roopa Rao — consultation, Abhyanga, Shirodhara, Takradhara, Njavara Kizhi, hair and skin care."
-  lead="Every treatment here starts with a consultation. The same complaint does not get the same treatment in every person, which is the part that cannot be shortcut."
+  lead="Every treatment here begins with a consultation. The same complaint does not receive the same treatment in every individual."
 >
   <Section bg="base">
-    <div class="mb-10">
+    <div class="mb-12">
       <h2 class="sr-only">Filter treatments by concern</h2>
-      <div class="flex flex-wrap gap-2.5" role="group" aria-label="Filter treatments by concern">
+      <div class="flex flex-wrap gap-2.5 items-center justify-center md:justify-start" role="group" aria-label="Filter treatments by concern">
         <button
           type="button" data-filter="all" aria-pressed="true"
-          class="filter-chip min-h-[44px] px-5 py-2 rounded-full border-2 font-medium cursor-pointer
-                 transition-colors duration-200
-                 border-primary bg-primary text-on-primary
-                 aria-[pressed=false]:bg-transparent aria-[pressed=false]:text-primary
-                 aria-[pressed=false]:border-border aria-[pressed=false]:hover:border-primary"
+          class="filter-chip min-h-[42px] px-6 py-2 rounded-full text-sm font-semibold cursor-pointer
+                 transition-all duration-300 shadow-sm
+                 border border-primary bg-primary text-white
+                 aria-[pressed=false]:bg-card aria-[pressed=false]:text-primary
+                 aria-[pressed=false]:border-border aria-[pressed=false]:hover:border-primary aria-[pressed=false]:hover:bg-band/40"
         >
-          All treatments
+          All Therapies ({treatments.length})
         </button>
         {used.map((c) => (
           <button
             type="button" data-filter={c} aria-pressed="false"
-            class="filter-chip min-h-[44px] px-5 py-2 rounded-full border-2 font-medium cursor-pointer
-                   transition-colors duration-200
-                   border-primary bg-primary text-on-primary
-                   aria-[pressed=false]:bg-transparent aria-[pressed=false]:text-primary
-                   aria-[pressed=false]:border-border aria-[pressed=false]:hover:border-primary"
+            class="filter-chip min-h-[42px] px-5 py-2 rounded-full text-sm font-semibold cursor-pointer
+                   transition-all duration-300 shadow-sm
+                   border border-primary bg-primary text-white
+                   aria-[pressed=false]:bg-card aria-[pressed=false]:text-primary
+                   aria-[pressed=false]:border-border aria-[pressed=false]:hover:border-primary aria-[pressed=false]:hover:bg-band/40"
           >
             {CONCERN_LABELS[c]}
           </button>
@@ -53,19 +51,21 @@ const used = CONCERNS.filter((c) => treatments.some((t) => t.data.concerns.inclu
       </div>
     </div>
 
-    <ul id="treatment-list" class="list-none m-0 p-0 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <ul id="treatment-list" class="list-none m-0 p-0 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
       {treatments.map((t, i) => (
         <li class="contents"><TreatmentCard treatment={t} index={i} /></li>
       ))}
     </ul>
 
-    <p
+    <div
       id="no-matches" hidden
-      class="mt-10 text-center text-lg text-muted-foreground"
+      class="mt-12 text-center bg-card border border-border/80 rounded-2xl p-10 max-w-xl mx-auto shadow-sm"
     >
-      No treatments listed under that concern yet. Message Dr. Rao and ask &mdash;
-      the list on this site is not everything she does.
-    </p>
+      <p class="text-lg font-heading text-primary font-medium m-0">No listed treatments for this specific filter yet.</p>
+      <p class="mt-2 text-sm text-muted-foreground m-0">
+        Message Dr. Rao directly on WhatsApp — the website lists primary procedures, but individual protocols are custom tailored.
+      </p>
+    </div>
 
     <p class="sr-only" role="status" aria-live="polite" id="filter-status"></p>
   </Section>
@@ -86,7 +86,6 @@ const used = CONCERNS.filter((c) => treatments.some((t) => t.data.concerns.inclu
     cards.forEach((card) => {
       const list = (card.dataset.concerns ?? '').split(' ');
       const match = filter === 'all' || list.includes(filter);
-      // The <li> is display:contents, so hide the card element itself.
       card.style.display = match ? '' : 'none';
       if (match) shown += 1;
     });
@@ -106,7 +105,6 @@ const used = CONCERNS.filter((c) => treatments.some((t) => t.data.concerns.inclu
       const filter = chip.dataset.filter ?? 'all';
       apply(filter);
 
-      // Keep the URL shareable without adding a history entry per click.
       const next = new URL(window.location.href);
       if (filter === 'all') next.searchParams.delete('concern');
       else next.searchParams.set('concern', filter);
@@ -114,7 +112,6 @@ const used = CONCERNS.filter((c) => treatments.some((t) => t.data.concerns.inclu
     });
   });
 
-  // Honour ?concern=hair coming in from the homepage concern grid.
   const initial = new URL(window.location.href).searchParams.get('concern');
   if (initial) {
     const target = Array.from(chips).find((c) => c.dataset.filter === initial);
