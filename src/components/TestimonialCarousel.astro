@@ -1,14 +1,8 @@
 ---
 /**
  * TestimonialCarousel — patient quotes.
- *
- * Only renders entries with consent: true. If there are none, it renders an
- * honest empty state rather than invented quotes. That empty state is the
- * correct output right now and should not be "fixed" by making some up.
- *
- * Accessibility: prev/next buttons expose every slide without dragging,
- * rotation stops on hover and focus, and auto-rotation never starts under
- * prefers-reduced-motion.
+ * Only renders entries with consent: true.
+ * Empty state styled as a warm, welcoming invitation block.
  */
 import { getCollection } from 'astro:content';
 import Icon from './Icon.astro';
@@ -20,21 +14,30 @@ const quotes = all.filter((t) => t.data.consent === true);
 
 {quotes.length === 0 ? (
   <div class="reveal mx-auto max-w-2xl text-center">
-    <span class="inline-flex text-secondary/50"><Icon name="quote" size={40} /></span>
-    <p class="mt-5 mb-0 text-lg text-muted-foreground leading-relaxed">
-      Patient stories will appear here once people have given their permission
-      to share them. We would rather show nothing than put words in somebody
-      else&rsquo;s mouth.
-    </p>
-    <p class="mt-6 mb-0 text-muted-foreground">
-      If Dr. Rao has treated you and you are happy to be quoted, do get in touch.
-    </p>
-    <div class="mt-8 flex justify-center">
-      <WhatsAppCTA
-        variant="secondary"
-        label="Share your experience"
-        message="Hello Dr. Rao, I would be happy to share my experience for the website."
-      />
+    <div class="bg-card border border-border/80 rounded-2xl p-8 sm:p-12 shadow-md relative overflow-hidden">
+      <div class="absolute -right-8 -bottom-8 text-band/80 pointer-events-none" aria-hidden="true">
+        <Icon name="flower" size={160} />
+      </div>
+      <div class="relative z-10">
+        <div class="w-16 h-16 rounded-full bg-band text-secondary inline-flex items-center justify-center mb-6 shadow-sm">
+          <Icon name="quote" size={28} />
+        </div>
+        <h3 class="text-2xl font-heading text-primary font-medium m-0">Patient Experience Stories</h3>
+        <p class="mt-4 mb-0 text-base sm:text-lg text-muted-foreground leading-relaxed font-body">
+          Stories will appear here once patients give explicit consent to share their journey.
+          We respect privacy above all else and never publish unverified reviews.
+        </p>
+        <p class="mt-4 mb-0 text-sm text-foreground/80 font-medium">
+          Have you been treated by Dr. Rao? We'd love to hear your feedback.
+        </p>
+        <div class="mt-8 flex justify-center">
+          <WhatsAppCTA
+            variant="secondary"
+            label="Share your experience"
+            message="Hello Dr. Rao, I would be happy to share my experience for the website."
+          />
+        </div>
+      </div>
     </div>
   </div>
 ) : (
@@ -45,7 +48,7 @@ const quotes = all.filter((t) => t.data.consent === true);
     aria-label="Patient stories"
   >
     <div data-carousel-viewport class="overflow-hidden">
-      <ul class="list-none m-0 p-0 flex transition-transform duration-500 ease-[var(--ease)]"
+      <ul class="list-none m-0 p-0 flex transition-transform duration-500 ease-[var(--ease-out-expo)]"
           data-carousel-track>
         {quotes.map((t, i) => (
           <li
@@ -55,14 +58,16 @@ const quotes = all.filter((t) => t.data.consent === true);
             aria-label={`${i + 1} of ${quotes.length}`}
             aria-hidden={i === 0 ? undefined : 'true'}
           >
-            <figure class="bg-card border border-border rounded-xl p-8 md:p-10 shadow-md m-0 text-center">
-              <span class="inline-flex text-secondary/40"><Icon name="quote" size={32} /></span>
-              <blockquote class="mt-5 mb-0 text-xl md:text-2xl font-heading leading-relaxed text-foreground">
-                {t.data.quote}
+            <figure class="bg-card border border-border/80 rounded-2xl p-8 md:p-12 shadow-md m-0 text-center relative overflow-hidden">
+              <div class="absolute top-6 left-6 text-secondary/15 pointer-events-none">
+                <Icon name="quote" size={64} />
+              </div>
+              <blockquote class="relative z-10 mt-4 mb-0 text-xl md:text-2xl font-heading leading-relaxed text-foreground/90 italic">
+                "{t.data.quote}"
               </blockquote>
-              <figcaption class="mt-6 text-muted-foreground">
-                <span class="font-semibold text-primary">{t.data.name}</span>
-                {t.data.concern && <span> · {t.data.concern}</span>}
+              <figcaption class="relative z-10 mt-8 text-muted-foreground">
+                <span class="font-heading font-medium text-primary text-lg block">{t.data.name}</span>
+                {t.data.concern && <span class="text-xs uppercase tracking-widest text-secondary font-semibold mt-1 block">{t.data.concern}</span>}
               </figcaption>
             </figure>
           </li>
@@ -71,24 +76,24 @@ const quotes = all.filter((t) => t.data.consent === true);
     </div>
 
     {quotes.length > 1 && (
-      <div class="mt-6 flex items-center justify-center gap-3">
+      <div class="mt-8 flex items-center justify-center gap-4">
         <button
           type="button" data-carousel-prev
-          class="grid place-items-center w-11 h-11 rounded-full border-2 border-primary
-                 text-primary bg-transparent cursor-pointer transition-colors duration-200
-                 hover:bg-primary hover:text-on-primary"
+          class="grid place-items-center w-11 h-11 rounded-full border border-border
+                 text-primary bg-card shadow-sm cursor-pointer transition-all duration-200
+                 hover:bg-primary hover:text-white hover:border-primary hover:scale-105"
           aria-label="Previous story"
         >
           <Icon name="arrow-left" size={18} />
         </button>
-        <span data-carousel-status class="text-sm text-muted-foreground tabular-nums" aria-live="polite">
+        <span data-carousel-status class="text-sm font-semibold text-muted-foreground tabular-nums tracking-widest px-2" aria-live="polite">
           1 / {quotes.length}
         </span>
         <button
           type="button" data-carousel-next
-          class="grid place-items-center w-11 h-11 rounded-full border-2 border-primary
-                 text-primary bg-transparent cursor-pointer transition-colors duration-200
-                 hover:bg-primary hover:text-on-primary"
+          class="grid place-items-center w-11 h-11 rounded-full border border-border
+                 text-primary bg-card shadow-sm cursor-pointer transition-all duration-200
+                 hover:bg-primary hover:text-white hover:border-primary hover:scale-105"
           aria-label="Next story"
         >
           <Icon name="arrow-right" size={18} />
@@ -115,7 +120,6 @@ const quotes = all.filter((t) => t.data.consent === true);
       index = (i + slides.length) % slides.length;
       track!.style.transform = `translateX(-${index * 100}%)`;
       slides.forEach((s, n) => {
-        // Hide off-screen slides from assistive tech and from tab order.
         if (n === index) s.removeAttribute('aria-hidden');
         else s.setAttribute('aria-hidden', 'true');
       });
@@ -127,7 +131,6 @@ const quotes = all.filter((t) => t.data.consent === true);
       timer = undefined;
     }
     function start() {
-      // Never auto-rotate for someone who asked for reduced motion.
       if (reduce.matches) return;
       stop();
       timer = window.setInterval(() => show(index + 1), 7000);

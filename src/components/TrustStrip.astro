@@ -1,31 +1,23 @@
 ---
 /**
- * TrustStrip — three or four compact facts under the hero.
- *
- * Deliberately does NOT claim years of practice or a qualification. Those are
- * unverified, and inventing a credential for a real doctor is exactly the
- * failure mode this project is built to avoid. Each item below is either
- * observable or a description of how she works, not a claim about her.
- *
- * TODO: once Dr. Rao confirms her qualification and years in practice, one of
- * these should become "BAMS, N years in practice". See docs/CONTENT-TODO.md.
+ * TrustStrip — four key pillars floating gracefully over the hero bottom edge.
  */
 import Icon from './Icon.astro';
 
 const items = [
   {
     icon: 'users',
-    title: 'Treated by one practitioner',
+    title: 'Single Practitioner Care',
     note: 'You see Dr. Rao at every visit, not a rotating team.',
   },
   {
     icon: 'clock',
-    title: 'Unhurried consultations',
+    title: 'Unhurried Consultations',
     note: 'The first appointment is mostly conversation.',
   },
   {
     icon: 'leaf',
-    title: 'Remedies made in-house',
+    title: 'Remedies Made In-House',
     note: 'Her own herbal preparations, not off-the-shelf stock.',
   },
   {
@@ -36,15 +28,17 @@ const items = [
 ] as const;
 ---
 
-<div class="bg-background border-b border-border">
-  <div class="container-page py-10 md:py-12">
-    <ul class="list-none m-0 p-0 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+<div class="relative z-20 container-page -mt-10 md:-mt-14">
+  <div class="bg-card border border-border/80 rounded-xl p-6 md:p-8 shadow-xl backdrop-blur-md">
+    <ul class="list-none m-0 p-0 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border/60">
       {items.map((item, i) => (
-        <li class="reveal flex items-start gap-3.5" data-reveal-index={i}>
-          <span class="shrink-0 mt-0.5 text-secondary"><Icon name={item.icon} size={22} /></span>
+        <li class="reveal flex items-start gap-4 pt-4 first:pt-0 sm:pt-0 sm:px-4 first:px-0" data-reveal-index={i}>
+          <span class="shrink-0 p-3 rounded-lg bg-band text-primary shadow-sm">
+            <Icon name={item.icon} size={22} />
+          </span>
           <span class="flex flex-col">
-            <span class="font-semibold text-primary leading-snug">{item.title}</span>
-            <span class="mt-1 text-[0.9rem] text-muted-foreground leading-relaxed">{item.note}</span>
+            <span class="font-heading font-medium text-primary text-base leading-snug">{item.title}</span>
+            <span class="mt-1 text-xs text-muted-foreground leading-relaxed">{item.note}</span>
           </span>
         </li>
       ))}

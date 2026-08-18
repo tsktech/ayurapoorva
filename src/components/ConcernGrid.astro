@@ -1,10 +1,6 @@
 ---
 /**
- * ConcernGrid — "What we help with". Icon tiles for the shared concern
- * taxonomy. Each one links to the treatments index filtered to that concern.
- *
- * The taxonomy is shared with the treatments collection, which is what makes
- * the site feel like one connected thing rather than separate lists.
+ * ConcernGrid — "What we help with". Interactive tiles for concerns taxonomy.
  */
 import { url } from '../lib/url';
 import Icon from './Icon.astro';
@@ -19,24 +15,26 @@ const concerns = [
 ] as const;
 ---
 
-<ul class="list-none m-0 p-0 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+<ul class="list-none m-0 p-0 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
   {concerns.map((c, i) => (
     <li class="reveal" data-reveal-index={i}>
       <a
         href={url(`/treatments/?concern=${c.key}`)}
-        class="group flex h-full items-start gap-4 no-underline bg-card border border-border
-               rounded-lg p-5 shadow-sm transition-all duration-200 ease-[var(--ease)]
-               hover:shadow-md hover:-translate-y-0.5 hover:border-secondary/40"
+        class="group flex h-full items-start gap-5 no-underline bg-card border border-border/80
+               rounded-xl p-6 shadow-sm card-lift relative overflow-hidden"
       >
+        <div class="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-secondary">
+          <Icon name="arrow-right" size={16} class="transform group-hover:translate-x-1 transition-transform" />
+        </div>
         <span
-          class="shrink-0 grid place-items-center w-12 h-12 rounded-full bg-band text-primary
-                 transition-colors duration-200 group-hover:bg-primary group-hover:text-on-primary"
+          class="shrink-0 grid place-items-center w-13 h-13 rounded-xl bg-band/70 text-primary
+                 transition-all duration-300 group-hover:bg-primary group-hover:text-white group-hover:shadow-md"
         >
           <Icon name={c.icon} size={24} />
         </span>
         <span class="flex flex-col">
-          <span class="font-heading text-lg text-primary leading-snug">{c.label}</span>
-          <span class="mt-1 text-[0.9rem] text-muted-foreground leading-relaxed">{c.note}</span>
+          <span class="font-heading font-medium text-xl text-primary leading-snug group-hover:text-secondary transition-colors">{c.label}</span>
+          <span class="mt-2 text-sm text-muted-foreground leading-relaxed font-body">{c.note}</span>
         </span>
       </a>
     </li>

@@ -1,7 +1,6 @@
 ---
 /**
- * Header — sticky top bar. Logo, nav, phone, mobile menu.
- * Nav links go through url() so they survive the `base` path.
+ * Header — sticky top bar with backdrop blur, elegant link indicators, and mobile menu toggle.
  */
 import site from '../data/site.json';
 import { url, isCurrent } from '../lib/url';
@@ -19,39 +18,41 @@ const here = Astro.url.pathname;
 ---
 
 <header
-  class="sticky top-0 bg-background/95 backdrop-blur-sm border-b border-border"
+  class="sticky top-0 bg-background/90 backdrop-blur-md border-b border-border/80 transition-shadow duration-300"
   style="z-index: var(--z-sticky)"
 >
-  <div class="container-page flex items-center justify-between gap-4 py-4">
+  <div class="container-page flex items-center justify-between gap-4 py-3.5 md:py-4">
     <a href={url('/')} class="no-underline shrink-0" aria-label={`${site.shortName} — home`}>
       <Logo />
     </a>
 
     <!-- desktop nav -->
     <nav class="hidden md:flex items-center gap-8" aria-label="Main">
-      {nav.map((item) => (
-        <a
-          href={url(item.href)}
-          aria-current={isCurrent(item.href, here) ? 'page' : undefined}
-          class="text-foreground no-underline font-medium text-[0.95rem] py-2
-                 border-b-2 border-transparent transition-colors duration-150
-                 hover:text-primary hover:border-secondary
-                 aria-[current=page]:text-primary aria-[current=page]:border-primary"
-        >
-          {item.label}
-        </a>
-      ))}
+      {nav.map((item) => {
+        const active = isCurrent(item.href, here);
+        return (
+          <a
+            href={url(item.href)}
+            aria-current={active ? 'page' : undefined}
+            class={`relative text-[0.95rem] font-medium py-1 transition-colors duration-200 no-underline link-animate ${
+              active ? 'text-primary font-semibold' : 'text-foreground/80 hover:text-primary'
+            }`}
+          >
+            {item.label}
+          </a>
+        );
+      })}
     </nav>
 
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-3">
       <a
         href={`tel:${site.phoneHref}`}
-        class="hidden sm:inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-md
-               text-primary font-semibold no-underline text-[0.95rem]
-               border-2 border-primary transition-colors duration-200
-               hover:bg-primary hover:text-on-primary"
+        class="hidden sm:inline-flex items-center gap-2 min-h-[42px] px-4 py-2 rounded-lg
+               text-primary font-semibold no-underline text-sm
+               border border-primary/30 bg-band/50 transition-all duration-200
+               hover:bg-primary hover:text-white hover:border-primary shadow-sm"
       >
-        <Icon name="phone" size={18} />
+        <Icon name="phone" size={16} class="text-secondary group-hover:text-white" />
         <span class="hidden lg:inline">{site.phone}</span>
         <span class="lg:hidden">Call</span>
       </a>
@@ -60,13 +61,13 @@ const here = Astro.url.pathname;
       <button
         type="button"
         id="nav-toggle"
-        class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-md
-               text-primary border-2 border-border cursor-pointer bg-transparent"
+        class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg
+               text-primary border border-border/80 cursor-pointer bg-card shadow-sm"
         aria-expanded="false"
         aria-controls="mobile-nav"
         aria-label="Open menu"
       >
-        <Icon name="menu" size={22} class="block" />
+        <Icon name="menu" size={20} class="block" />
       </button>
     </div>
   </div>
@@ -76,25 +77,25 @@ const here = Astro.url.pathname;
     id="mobile-nav"
     hidden
     aria-label="Main"
-    class="md:hidden border-t border-border bg-background"
+    class="md:hidden border-t border-border bg-background/98 backdrop-blur-lg shadow-xl"
   >
-    <ul class="container-page list-none m-0 py-2">
+    <ul class="container-page list-none m-0 py-3">
       {nav.map((item) => (
-        <li class="border-b border-border/60 last:border-0">
+        <li class="border-b border-border/40 last:border-0">
           <a
             href={url(item.href)}
             aria-current={isCurrent(item.href, here) ? 'page' : undefined}
-            class="flex items-center min-h-[52px] text-foreground no-underline font-medium
-                   aria-[current=page]:text-primary"
+            class="flex items-center min-h-[48px] text-foreground font-medium text-base no-underline
+                   aria-[current=page]:text-primary aria-[current=page]:font-semibold"
           >
             {item.label}
           </a>
         </li>
       ))}
-      <li class="py-3 sm:hidden">
+      <li class="pt-3 pb-1 sm:hidden">
         <a
           href={`tel:${site.phoneHref}`}
-          class="inline-flex items-center gap-2 min-h-[44px] text-primary font-semibold no-underline"
+          class="inline-flex items-center gap-2.5 min-h-[44px] text-primary font-semibold text-base no-underline"
         >
           <Icon name="phone" size={18} />
           {site.phone}
@@ -116,7 +117,6 @@ const here = Astro.url.pathname;
       panel.hidden = open;
     });
 
-    // Escape closes it and returns focus to the button.
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
         toggle.setAttribute('aria-expanded', 'false');

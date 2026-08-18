@@ -1,14 +1,6 @@
 ---
 /**
- * ProductsBand — her herbal products.
- *
- * Confirmed 2026-08-18: @ayurapoorvasherbal is Dr. Rao's own business, so this
- * is written as part of the practice rather than as a third party, and it earns
- * a full homepage section rather than a footer link.
- *
- * Not a catalogue. There is no cart and no checkout (see docs/PRD.md section 2.2).
- * Interest routes to Instagram and WhatsApp, which is where orders actually
- * happen today.
+ * ProductsBand — herbal products prepared in the clinic.
  */
 import { Image } from 'astro:assets';
 import site from '../data/site.json';
@@ -16,10 +8,10 @@ import Icon from './Icon.astro';
 import productPhoto from '../assets/photos/spice-powders-spoons.jpg';
 
 const categories = [
-  { label: 'Soaps', icon: 'leaf' },
-  { label: 'Face wash', icon: 'droplet' },
-  { label: 'Face packs', icon: 'sparkles' },
-  { label: 'Gels & powders', icon: 'flower' },
+  { label: 'Herbal Soaps', icon: 'leaf' },
+  { label: 'Face Wash', icon: 'droplet' },
+  { label: 'Herbal Packs', icon: 'sparkles' },
+  { label: 'Gels & Powders', icon: 'flower' },
 ] as const;
 
 const orderMessage =
@@ -28,19 +20,14 @@ const orderMessage =
 
 <div class="grid gap-12 lg:grid-cols-2 lg:gap-16 lg:items-center">
   <div class="reveal">
-    <p class="text-sm uppercase tracking-[0.18em] text-secondary font-semibold m-0">
-      Made in the clinic
+    <p class="eyebrow m-0">Handcrafted in Clinic</p>
+    <h2 class="mt-2 text-3xl sm:text-4xl md:text-5xl font-heading text-primary font-medium tracking-tight m-0">Herbal Formulations</h2>
+    <p class="mt-5 mb-0 text-lg text-foreground/85 leading-relaxed font-body">
+      Dr. Rao prepares her own soaps, face washes, gels and herbal packs in small batches. These are the
+      exact formulations used during treatments, allowing patients to continue care at home.
     </p>
-    <h2 class="mt-3 text-3xl md:text-4xl m-0">Herbal Products</h2>
-    <p class="mt-5 mb-0 text-lg leading-relaxed text-foreground/85">
-      Dr. Rao prepares her own soaps, face washes, gels and packs. They are the
-      same preparations used in treatment, so patients can carry on at home
-      between visits.
-    </p>
-    <p class="mt-4 mb-0 text-muted-foreground leading-relaxed">
-      There is no online shop. Orders go through Instagram or WhatsApp, which
-      also means she can tell you whether a product actually suits your skin
-      before you buy it.
+    <p class="mt-4 mb-0 text-muted-foreground text-sm leading-relaxed">
+      Orders are handled directly via Instagram or WhatsApp. This ensures Dr. Rao can advise whether a particular product is suitable for your specific skin and dosha type before purchase.
     </p>
 
     <div class="mt-8 flex flex-col sm:flex-row gap-4">
@@ -48,51 +35,48 @@ const orderMessage =
         href={site.social.instagram}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded-md
-               font-semibold no-underline cursor-pointer bg-primary text-on-primary
-               transition-all duration-200 hover:shadow-md hover:-translate-y-px"
+        class="inline-flex items-center justify-center gap-2.5 min-h-[44px] px-6 py-3 rounded-md
+               font-semibold no-underline cursor-pointer bg-primary text-on-primary shadow-sm
+               transition-all duration-300 hover:bg-secondary hover:shadow-md hover:-translate-y-px"
       >
-        <Icon name="instagram" size={20} />
-        See products on Instagram
-        <Icon name="external" size={16} />
+        <Icon name="instagram" size={18} />
+        <span>View on Instagram</span>
+        <Icon name="external" size={14} class="opacity-70" />
       </a>
       <a
         href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(orderMessage)}`}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded-md
-               font-semibold no-underline cursor-pointer border-2 border-primary text-primary
-               bg-transparent transition-all duration-200 hover:bg-primary hover:text-on-primary"
+        class="btn-ghost text-primary border-primary/40 hover:border-primary hover:bg-primary/5"
       >
-        <Icon name="whatsapp" size={20} />
-        Ask about a product
+        <Icon name="whatsapp" size={18} />
+        <span>Ask about a product</span>
       </a>
     </div>
   </div>
 
   <div class="reveal" data-reveal-index="1">
-    <Image
-      src={productPhoto}
-      alt="Spoons holding different coloured herbal and spice powders on a dark surface"
-      widths={[480, 800, 1000]}
-      sizes="(min-width: 1024px) 45vw, 100vw"
-      loading="lazy"
-      class="w-full aspect-[5/4] object-cover rounded-xl shadow-lg"
-    />
+    <div class="relative rounded-2xl overflow-hidden shadow-lg border border-border/80 img-zoom">
+      <Image
+        src={productPhoto}
+        alt="Spoons holding different coloured herbal and spice powders on a dark surface"
+        widths={[480, 800, 1000]}
+        sizes="(min-width: 1024px) 45vw, 100vw"
+        loading="lazy"
+        class="w-full aspect-[5/4] object-cover"
+      />
+    </div>
 
-    <ul class="mt-5 list-none m-0 p-0 grid grid-cols-2 sm:grid-cols-4 gap-3">
+    <ul class="mt-6 list-none m-0 p-0 grid grid-cols-2 sm:grid-cols-4 gap-3">
       {categories.map((c) => (
         <li
-          class="flex flex-col items-center justify-center gap-2 py-4 rounded-lg
-                 bg-card border border-border shadow-sm text-center"
+          class="flex flex-col items-center justify-center gap-2.5 py-4 px-3 rounded-xl
+                 bg-card border border-border/80 shadow-sm text-center card-lift"
         >
-          <span class="text-primary"><Icon name={c.icon} size={22} /></span>
-          <span class="text-sm font-medium text-primary">{c.label}</span>
+          <span class="p-2.5 rounded-lg bg-band text-primary"><Icon name={c.icon} size={20} /></span>
+          <span class="text-xs font-semibold text-primary">{c.label}</span>
         </li>
       ))}
     </ul>
   </div>
 </div>
-
-<!-- TODO: this is a stock photograph standing in for her actual products.
-     Replace with real product photos once available. docs/CONTENT-TODO.md section 4. -->

@@ -1,10 +1,6 @@
 ---
 /**
- * TreatmentCard — one treatment. Used on the homepage and the treatments index.
- *
- * The whole card is clickable, but the link is a real <a> around the title so
- * it is keyboard reachable. The ::after trick expands the hit area to the card
- * without making a div pretend to be a link.
+ * TreatmentCard — one treatment card with hover zoom, lift effect, and refined typography.
  */
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
@@ -22,63 +18,64 @@ const { title, summary, concerns, duration, goodFor, image, imageAlt } = treatme
 ---
 
 <article
-  class="reveal group relative flex flex-col h-full bg-card border border-border rounded-lg
-         overflow-hidden shadow-md transition-all duration-200 ease-[var(--ease)]
-         hover:shadow-lg hover:-translate-y-0.5 focus-within:shadow-lg"
+  class="reveal group relative flex flex-col h-full bg-card border border-border/80 rounded-xl
+         overflow-hidden shadow-sm card-lift cursor-pointer"
   data-reveal-index={index}
   data-concerns={concerns.join(' ')}
 >
   {image && (
-    <Image
-      src={image}
-      alt={imageAlt ?? ''}
-      widths={[400, 700]}
-      sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
-      loading="lazy"
-      class="w-full aspect-[16/10] object-cover"
-    />
+    <div class="img-zoom relative w-full aspect-[16/10] overflow-hidden bg-muted">
+      <Image
+        src={image}
+        alt={imageAlt ?? ''}
+        widths={[400, 700]}
+        sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
+        loading="lazy"
+        class="w-full h-full object-cover transition-transform duration-700 ease-out"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+    </div>
   )}
 
-  <div class="flex flex-col flex-1 p-6">
-  <div class="flex items-start justify-between gap-3">
-    <h3 class="text-xl m-0">
-      <a
-        href={url(`/treatments/${treatment.id}/`)}
-        class="no-underline text-primary
-               after:absolute after:inset-0 after:content-['']"
-      >
-        {title}
-      </a>
-    </h3>
-    <span class="shrink-0 text-secondary opacity-70 transition-transform duration-200
-                 group-hover:translate-x-0.5">
-      <Icon name="arrow-right" size={20} />
-    </span>
-  </div>
+  <div class="flex flex-col flex-1 p-6 sm:p-7">
+    <div class="flex items-start justify-between gap-3">
+      <h3 class="text-xl sm:text-2xl font-heading font-medium m-0">
+        <a
+          href={url(`/treatments/${treatment.id}/`)}
+          class="no-underline text-primary group-hover:text-secondary transition-colors
+                 after:absolute after:inset-0 after:content-['']"
+        >
+          {title}
+        </a>
+      </h3>
+      <span class="shrink-0 text-secondary p-1.5 rounded-full bg-band/70 group-hover:bg-secondary group-hover:text-white transition-all duration-300 group-hover:translate-x-1">
+        <Icon name="arrow-right" size={18} />
+      </span>
+    </div>
 
-  <p class="mt-3 mb-0 text-muted-foreground leading-relaxed">{summary}</p>
+    <p class="mt-3 mb-0 text-muted-foreground text-sm leading-relaxed font-body">{summary}</p>
 
-  <ul class="mt-5 mb-0 list-none p-0 space-y-2 text-[0.95rem] flex-1">
-    {goodFor.slice(0, 3).map((item) => (
-      <li class="flex items-start gap-2.5">
-        <span class="mt-0.5 shrink-0 text-secondary"><Icon name="check" size={16} /></span>
-        <span>{item}</span>
-      </li>
-    ))}
-  </ul>
-
-  <div class="mt-6 pt-5 border-t border-border flex flex-wrap items-center gap-x-4 gap-y-2">
-    <span class="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-      <Icon name="clock" size={15} />
-      {duration}
-    </span>
-    <span class="flex flex-wrap gap-1.5">
-      {concerns.slice(0, 2).map((c) => (
-        <span class="inline-block text-xs px-2.5 py-1 rounded-sm bg-band text-primary font-medium">
-          {CONCERN_LABELS[c]}
-        </span>
+    <ul class="mt-5 mb-0 list-none p-0 space-y-2 text-sm flex-1">
+      {goodFor.slice(0, 3).map((item) => (
+        <li class="flex items-start gap-2.5 text-foreground/80">
+          <span class="mt-0.5 shrink-0 text-secondary"><Icon name="check" size={16} /></span>
+          <span>{item}</span>
+        </li>
       ))}
-    </span>
-  </div>
+    </ul>
+
+    <div class="mt-6 pt-5 border-t border-border/60 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <span class="inline-flex items-center gap-1.5 font-medium text-muted-foreground">
+        <Icon name="clock" size={14} class="text-secondary" />
+        {duration}
+      </span>
+      <div class="flex flex-wrap gap-1.5">
+        {concerns.slice(0, 2).map((c) => (
+          <span class="inline-block px-2.5 py-1 rounded-full bg-band/80 text-primary font-semibold tracking-wide uppercase text-[0.7rem]">
+            {CONCERN_LABELS[c]}
+          </span>
+        ))}
+      </div>
+    </div>
   </div>
 </article>

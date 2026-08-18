@@ -1,12 +1,8 @@
 ---
 /**
- * Hero — homepage opener. Headline, positioning line, two CTAs, one photograph.
- * A CTA sits here as well as after the testimonials, so a visitor who has
- * already decided does not have to scroll to act.
- *
- * The photo goes through astro:assets, so it ships as WebP/AVIF at the right
- * size with width and height set — no layout shift while it loads.
- * The botanical shape behind it is inline SVG: no extra request.
+ * Hero — homepage opener.
+ * Atmospheric hero with background image overlay, elegant typography,
+ * clear call-to-actions, and trust elements.
  */
 import { Image } from 'astro:assets';
 import site from '../data/site.json';
@@ -16,72 +12,65 @@ import Icon from './Icon.astro';
 import heroPhoto from '../assets/photos/pouring-oil-mortar.jpg';
 ---
 
-<section class="relative overflow-hidden bg-muted">
-  <!-- decorative botanical field -->
-  <svg
-    class="pointer-events-none absolute -left-32 -top-24 w-[34rem] h-[34rem] text-secondary/[0.07]"
-    viewBox="0 0 400 400" fill="none" aria-hidden="true"
-  >
-    <circle cx="200" cy="200" r="190" fill="currentColor" />
-  </svg>
+<section class="relative min-h-[80vh] flex items-center overflow-hidden bg-primary text-white">
+  <!-- Background Image with Gradient Overlay -->
+  <div class="absolute inset-0 z-0 img-zoom">
+    <Image
+      src={heroPhoto}
+      alt="Herbal oil being poured into a stone mortar"
+      widths={[640, 1024, 1600]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="w-full h-full object-cover object-center opacity-35 scale-105"
+    />
+    <div
+      class="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/40 md:to-transparent"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-primary via-transparent to-primary/30"
+      aria-hidden="true"
+    ></div>
+  </div>
 
-  <div class="container-page relative py-16 md:py-24 lg:py-28">
-    <div class="grid gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:items-center">
+  <div class="container-page relative z-10 py-20 md:py-28 lg:py-32">
+    <div class="max-w-2xl">
+      <p class="eyebrow text-accent font-semibold tracking-[0.2em] mb-4 text-sm uppercase">
+        {site.address.city}, {site.address.state}
+      </p>
 
-      <div>
-        <p class="text-sm uppercase tracking-[0.2em] text-secondary font-semibold m-0">
-          {site.address.city}, {site.address.state}
-        </p>
+      <h1 class="text-4xl sm:text-5xl md:text-6xl text-white font-heading font-medium leading-[1.08] tracking-tight">
+        Ayurvedic Care,<br />
+        <span class="italic font-normal text-white/90">the Kerala Way</span>
+      </h1>
 
-        <h1 class="mt-5 text-[2.6rem] leading-[1.08] md:text-5xl lg:text-6xl m-0">
-          Ayurvedic Care,<br />the Kerala Way
-        </h1>
+      <p class="mt-6 text-lg sm:text-xl text-white/85 leading-relaxed font-body max-w-xl">
+        Dr. Roopa Rao treats skin, hair and everyday health complaints using
+        traditional Kerala Ayurveda. Consultations are unhurried, and treatment
+        starts with understanding your unique constitution.
+      </p>
 
-        <p class="mt-6 text-lg md:text-xl text-foreground/80 max-w-xl m-0 leading-relaxed">
-          Dr. Roopa Rao treats skin, hair and everyday health complaints using
-          traditional Kerala Ayurveda. Consultations are unhurried, and treatment
-          starts with understanding your constitution.
-        </p>
-
-        <div class="mt-9 flex flex-col sm:flex-row gap-4">
-          <WhatsAppCTA
-            message="Hello Dr. Rao, I found your website and would like to ask about a consultation."
-          />
-          <a
-            href={url('/treatments/')}
-            class="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3
-                   rounded-md font-semibold no-underline cursor-pointer
-                   border-2 border-primary text-primary bg-transparent
-                   transition-all duration-200 hover:bg-primary hover:text-on-primary"
-          >
-            See treatments
-            <Icon name="arrow-right" size={18} />
-          </a>
-        </div>
-
-        <p class="mt-7 text-sm text-muted-foreground m-0">
-          Prefer to talk? Call{' '}
-          <a href={`tel:${site.phoneHref}`} class="text-primary font-semibold underline underline-offset-2">
-            {site.phone}
-          </a>
-        </p>
+      <div class="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+        <WhatsAppCTA
+          variant="primary"
+          message="Hello Dr. Rao, I found your website and would like to ask about a consultation."
+        />
+        <a
+          href={url('/treatments/')}
+          class="btn-ghost text-white border-white/40 hover:border-white hover:bg-white/10"
+        >
+          <span>See treatments</span>
+          <Icon name="arrow-right" size={18} />
+        </a>
       </div>
 
-      <div class="relative">
-        <!-- offset frame, gives the photo some weight without a drop shadow -->
-        <div
-          class="absolute -bottom-4 -right-4 w-full h-full rounded-xl border-2 border-secondary/25"
-          aria-hidden="true"
-        ></div>
-        <Image
-          src={heroPhoto}
-          alt="Herbal oil being poured from a bottle into a stone mortar, surrounded by dried herbs"
-          widths={[480, 800, 1200]}
-          sizes="(min-width: 1024px) 45vw, 100vw"
-          loading="eager"
-          fetchpriority="high"
-          class="relative w-full aspect-[4/3] object-cover rounded-xl shadow-lg"
-        />
+      <div class="mt-8 pt-6 border-t border-white/15 flex items-center gap-2 text-sm text-white/75">
+        <Icon name="phone" size={16} class="text-accent" />
+        <span>Prefer to talk? Call</span>
+        <a href={`tel:${site.phoneHref}`} class="text-white font-semibold underline underline-offset-4 hover:text-accent transition-colors">
+          {site.phone}
+        </a>
       </div>
     </div>
   </div>

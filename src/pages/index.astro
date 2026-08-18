@@ -1,10 +1,6 @@
 ---
 /**
- * Homepage. Section order and the reasoning behind it: docs/PRD.md section 4.1.
- * Social proof sits before the closing CTA; a CTA also sits in the hero for
- * anyone who has already decided.
- *
- * Bands alternate base -> sand -> base -> sage -> base so the page has rhythm.
+ * Homepage layout & section rhythm.
  */
 import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -38,31 +34,33 @@ const doctor = await getEntry('doctors', 'roopa-rao');
 
   <Section
     bg="base"
+    eyebrow="Areas of Care"
     title="What We Help With"
-    lead="Come with the problem, not with a treatment in mind. The right treatment is decided after the consultation."
+    lead="Come with the concern, not with a fixed treatment in mind. The right therapeutic protocol is determined during your consultation."
   >
     <ConcernGrid />
   </Section>
 
   <Section
     bg="sand"
-    title="Treatments"
-    lead="A few of the treatments offered. Every one of them starts with a consultation."
+    eyebrow="Therapies & Procedures"
+    title="Featured Treatments"
+    lead="A selection of authentic Ayurvedic procedures offered at our practice. Every treatment begins with a personal consultation."
   >
-    <ul class="list-none m-0 p-0 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <ul class="list-none m-0 p-0 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
       {featured.map((t, i) => (
         <li class="contents"><TreatmentCard treatment={t} index={i} /></li>
       ))}
     </ul>
 
-    <div class="mt-12 text-center">
+    <div class="mt-14 text-center">
       <a
         href={url('/treatments/')}
-        class="inline-flex items-center gap-2 min-h-[44px] px-6 py-3 rounded-md font-semibold
-               no-underline cursor-pointer border-2 border-primary text-primary
-               transition-all duration-200 hover:bg-primary hover:text-on-primary"
+        class="inline-flex items-center justify-center gap-2.5 min-h-[46px] px-8 py-3.5 rounded-lg font-semibold
+               no-underline cursor-pointer border-2 border-primary text-primary bg-card shadow-sm
+               transition-all duration-300 hover:bg-primary hover:text-white hover:shadow-md hover:-translate-y-0.5"
       >
-        See all treatments
+        <span>Explore All Treatments</span>
         <Icon name="arrow-right" size={18} />
       </a>
     </div>
@@ -80,8 +78,9 @@ const doctor = await getEntry('doctors', 'roopa-rao');
 
   <Section
     bg="base"
-    title="Patient Stories"
-    lead="What people say after being treated here."
+    eyebrow="Testimonials & Feedback"
+    title="Patient Experiences"
+    lead="Real reflections from individuals treated at our practice."
   >
     <TestimonialCarousel />
   </Section>
