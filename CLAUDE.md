@@ -109,15 +109,21 @@ base: '/ayurapoorva',
 
 **Later (going live on the real domain) — the checklist:**
 
-1. Change to `site: 'https://ayurapoorva.com'`
-2. **Delete the `base` line entirely.** Do not set it to `'/'`.
-3. Create `public/CNAME` containing exactly one line: `ayurapoorva.com`
-4. **Update the `Sitemap:` line in `public/robots.txt`** — it hardcodes the preview URL and will point Google at the wrong host otherwise
-5. Update the `Sitemap:` URL check: `grep Sitemap public/robots.txt`
+1. **Set `IS_PREVIEW = false` in `src/lib/stage.ts`.** While it is `true` every
+   page carries `noindex, nofollow`. This is deliberate — the site names a real
+   doctor and carries placeholder copy she has not approved, and that must not
+   be indexed against her name before she agrees.
+2. **Replace `public/robots.txt` with the live block commented at the bottom of
+   that file**, and point its `Sitemap:` line at the real domain.
+3. Change `astro.config.mjs` to `site: 'https://ayurapoorva.com'`
+4. **Delete the `base` line entirely.** Do not set it to `'/'`.
+5. Create `public/CNAME` containing exactly one line: `ayurapoorva.com`
 6. Point the domain's DNS at GitHub Pages
 7. Run `npm run build && npm run preview`, then click through every page
-8. Confirm no stale preview URLs remain: `grep -r "tsktech.github.io" src public astro.config.mjs`
-9. Work through `docs/CONTENT-TODO.md` — nothing unresolved should go live
+8. Confirm no stale preview URLs remain:
+   `grep -r "tsktech.github.io" src public astro.config.mjs`
+9. Confirm indexing is actually on: `grep -c noindex dist/index.html` → `0`
+10. Work through `docs/CONTENT-TODO.md` — nothing unresolved should go live
 
 **Rule for all internal links:** never hardcode a path starting with `/`.
 Use Astro's base-aware helpers so the same code works on both targets.

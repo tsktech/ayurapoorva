@@ -1,4 +1,17 @@
-User-agent: *
-Allow: /
+# PREVIEW BUILD — indexing is switched off on purpose.
+#
+# This site names a real doctor and currently carries placeholder copy she has
+# not approved. Anyone with the link can view it; search engines must not index
+# it and attach it to her name before she has agreed.
+#
+# GOING LIVE: set IS_PREVIEW = false in src/lib/stage.ts, then replace this
+# whole file with the block commented out below. See CLAUDE.md "Deploy".
 
-Sitemap: https://tsktech.github.io/ayurapoorva/sitemap-index.xml
+User-agent: *
+Disallow: /
+
+# --- live version ---------------------------------------------------------
+# User-agent: *
+# Allow: /
+#
+# Sitemap: https://ayurapoorva.com/sitemap-index.xml

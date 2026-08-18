@@ -5,6 +5,7 @@
  */
 import site from '../data/site.json';
 import { url } from '../lib/url';
+import { IS_PREVIEW } from '../lib/stage';
 
 interface Props {
   title: string;
@@ -52,7 +53,7 @@ const jsonLd: Record<string, unknown> = {
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
-{noindex && <meta name="robots" content="noindex, nofollow" />}
+{(noindex || IS_PREVIEW) && <meta name="robots" content="noindex, nofollow" />}
 
 <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
 <meta name="theme-color" content="#0F4C41" />
